@@ -1,0 +1,37 @@
+# Class diagrams
+
+Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`61e872b`](https://github.com/dirkharrington/wheelofmisfortune/commit/61e872b8ff247423a06f431f9c6cbd01567f9e80).
+
+**Edit them:** download [class-diagrams.drawio](diagrams/class-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file. See [Contributing](Contributing#update-the-diagrams).
+
+| Symbol | Meaning |
+|---|---|
+| `+` `#` `-` | Public, protected (used by the component's template), private |
+| Solid arrow | Holds a reference |
+| Filled diamond | Creates and owns |
+| Dashed arrow | Calls or uses |
+| Dashed line, hollow triangle | Implements |
+
+## 1. Overview
+
+Every production unit and its dependencies. The domain modules never point back to the components or the store.
+
+![Class diagram 1: overview of components, store, domain modules, storage and platform](diagrams/class-1-overview.png)
+
+## 2. Components and store
+
+`App` creates `Wheel` and `CommandBar`. `Wheel` only takes inputs. `CommandBar` talks to the store directly.
+
+![Class diagram 2: members of App, Wheel, CommandBar and WheelStore](diagrams/class-2-components-and-store.png)
+
+## 3. Domain logic and saved state
+
+`AddResult` is either labels or an error code, so callers must handle both. Details: [Domain logic](Domain-Logic) and [Storage and privacy](Storage-and-Privacy).
+
+![Class diagram 3: options, random, wheel-geometry and persisted-state modules with their types](diagrams/class-3-domain-and-storage.png)
+
+## 4. Platform and test doubles
+
+Tests provide `FakePlatform` for the `PLATFORM` token. Its random values are set by the test and its timers run on demand, so a spin gives the same result every time. See [Testing](Testing).
+
+![Class diagram 4: Platform interface, its browser factory, FakePlatform and MemoryStorage](diagrams/class-4-platform-and-test-doubles.png)

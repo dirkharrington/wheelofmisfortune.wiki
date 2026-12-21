@@ -1,0 +1,49 @@
+# Testing
+
+| Layer | Tool | Where | What it proves |
+|---|---|---|---|
+| Unit | Vitest through the Angular CLI, in jsdom | `src/app/**/*.spec.ts` | Logic and components, at 100% coverage |
+| Policy | `node --test` | `tests/` | Project rules: styles, colours, assets, security policy, contrast |
+| End to end | Playwright with Chromium | `e2e/` | Real behaviour at 1280×800 and at 360×780 with touch |
+| Accessibility | axe, inside the e2e tests | `e2e/a11y.spec.ts` | No axe violations in the tested states |
+| Build output | `scripts/check-dist.mjs` | `dist/` | The built page is safe to ship |
+
+## Unit tests
+
+Tests replace the browser with [FakePlatform](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/testing/fake-platform.ts):
+
+```ts
+const platform = new FakePlatform();
+platform.randomValues = [2, 500];   // the winner is option index 2, landing at the slice centre
+TestBed.configureTestingModule({ providers: [{ provide: PLATFORM, useValue: platform }] });
+
+const store = TestBed.inject(WheelStore);
+store.spin();
+platform.flushTimers();             // finish the 4.2-second spin at once
+expect(store.result()).toBe(store.options()[2]);
+```
+
+Set `platform.storage = null`, or `failReads` and `failWrites` on `MemoryStorage`, to test blocked or full storage.
+
+Statements, branches, functions and lines must all be 100% for `src/app/`. Only spec files and `testing/` are left out.
+
+## Policy tests
+
+They fail when:
+
+- a component declares styles, or a colour appears outside the theme tokens
+- the production page's security policy differs from [csp.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/csp.md)
+- the development and production pages differ in anything but that policy
+- code bypasses Angular's sanitisation
+- a slice colour doesn't give its label enough contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
+- a media file has no licence row in `ASSETS.md`
+
+## End-to-end tests
+
+They cover adding, refusing, spinning, misfortune mode, removing, saving, themes, keyboard, layout, touch targets and offline use. A security policy violation in the browser console also fails the run.
+
+```bash
+npm run e2e                                  # both sizes
+npx playwright test --project=phone          # one size
+npx playwright test e2e/wheel.spec.ts --ui   # interactive
+```

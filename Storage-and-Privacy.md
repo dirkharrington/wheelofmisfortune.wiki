@@ -1,0 +1,41 @@
+# Storage and privacy
+
+## Privacy
+
+- Your options never leave your device. There is no backend, account, analytics or advertising.
+- The app only downloads its own files, from the site it is hosted on. Its [security policy](Security#content-security-policy) blocks connections to anywhere else.
+- GitHub Pages hosts the files, so GitHub sees ordinary web requests such as your IP address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+## What is saved
+
+One local storage entry, `wheelofmisfortune:v1`:
+
+```json
+{
+  "options": ["pizza", "tacos"],
+  "eliminate": false,
+  "history": [{ "label": "tacos", "atMs": 1797890298000 }],
+  "theme": "system"
+}
+```
+
+| Field | Rule | If missing or invalid |
+|---|---|---|
+| `options` | Up to 24 labels that pass the [option rules](Domain-Logic#options) | The six sample chores |
+| `eliminate` | `true` or `false` | `false` |
+| `history` | Up to 10 entries, newest first; `atMs` is milliseconds since 1970 | Empty |
+| `theme` | `system`, `light` or `dark` | `system` |
+
+Each field is checked separately, so a damaged history doesn't lose the options. One bad entry in a list resets that whole list. The formal shape is in [storage.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage.schema.json) and the reasoning in [ADR 0004](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0004-persistence.md).
+
+## When storage doesn't work
+
+If the browser blocks storage or it is full, nothing breaks. The app works in memory and forgets changes when the page closes. It doesn't show a warning.
+
+## Shared address
+
+All GitHub Pages project sites on one account share an address, and so share local storage. Another site on `dirkharrington.github.io` could read this app's saved data. This is a recorded, [accepted risk](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/accepted-risks.md): every site there is the owner's own. Don't put secrets on the wheel.
+
+## Offline copy
+
+The service worker also stores the app's own files in the browser's cache so it can open offline. Clearing site data removes both the cache and the saved state.

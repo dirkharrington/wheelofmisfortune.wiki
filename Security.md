@@ -1,0 +1,36 @@
+# Security
+
+The baseline is **OWASP ASVS 4.0.3 Level 1**. The app has no accounts, no server and no secrets, so the main risks are injected script and a compromised dependency.
+
+## Content security policy
+
+The production page carries a strict policy that starts from "block everything" and allows only the app's own files. It has no `unsafe-inline` and no `unsafe-eval`.
+
+GitHub Pages can't send custom headers, so the policy is a `<meta>` element, placed first in the page. Two limits follow: it can't stop other sites from framing the app, and it can't use per-request nonces. That is why [all styles live in one file](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0002-styles-and-csp.md).
+
+The exact policy, and the reason for each part, is in [csp.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/csp.md). A test and the build check both fail if the page and that document differ.
+
+## Handling input
+
+- Labels are cleaned, limited in length and checked before use. See [option rules](Domain-Logic#options).
+- Angular escapes everything it displays. A policy test fails if code bypasses that.
+- Saved data is treated as untrusted and checked on every load.
+
+## Automated checks
+
+| Check | Finds |
+|---|---|
+| semgrep | Insecure code patterns |
+| gitleaks | Secrets, across the whole Git history |
+| osv-scanner, trivy, `npm audit` | Known vulnerabilities in dependencies |
+| zizmor | Unsafe workflow settings |
+| Registry signatures | Tampered packages |
+| Dependabot alerts | Vulnerabilities published after a merge |
+
+## Accepted risks
+
+Listed with an owner and a point to revisit them in [accepted-risks.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/accepted-risks.md). The current one is the [shared Pages address](Storage-and-Privacy#shared-address).
+
+## Report a vulnerability
+
+Don't put details in a public issue. If the repository's [Security tab](https://github.com/dirkharrington/wheelofmisfortune/security) offers **Report a vulnerability**, use that. Otherwise open an issue that only asks for a private contact.

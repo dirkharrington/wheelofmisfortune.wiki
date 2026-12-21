@@ -1,0 +1,44 @@
+# Domain logic
+
+Three modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
+
+## Fair spins
+
+Decision record: [ADR 0003](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0003-fair-spins.md). Flow: [sequence 3](Sequence-Diagrams#3-spin-the-wheel).
+
+1. **Draw the winner.** `randomIndex(n)` takes a 32-bit value from `crypto.getRandomValues`. Values at or above the largest multiple of `n` below 2³² are thrown away and drawn again. The remainder after dividing by `n` is the winner.
+2. **Pick a landing point.** A second draw moves the pointer up to 40% of a slice either side of its centre, so spins don't all stop in the middle.
+3. **Work out the turn.** `targetRotation` adds 5 full turns, then stops with the winner under the pointer.
+4. **Animate.** A CSS transition turns the wheel to that angle.
+
+**Why throw values away?** 2³² isn't a multiple of most numbers. For 6 options, 4,294,967,296 leaves a remainder of 4, so taking the remainder directly would make options 1 to 4 very slightly more likely. Rejecting the top 4 values removes that bias.
+
+`indexAtPointer` works out which slice is under the pointer for any rotation. A unit test uses it to check that the wheel stops on the drawn winner for every wheel size from 2 to 24.
+
+## Options
+
+`normalizeLabel` cleans each label before anything else:
+
+1. Put the text in Unicode NFC form, so accented letters compare the same however they were typed.
+2. Turn control characters into spaces.
+3. Remove invisible text-direction characters, which could make a label display differently from what it says.
+4. Reduce runs of spaces to one, and trim the ends.
+
+`parseOptions` then checks, in this order:
+
+| Check | Error code |
+|---|---|
+| Whole input is 400 UTF-16 code units or fewer | `input-too-long` |
+| At least one part is not blank | `empty` |
+| Each label is 40 code points or fewer | `label-too-long` |
+| No duplicates, ignoring case | `duplicate` |
+| 24 options or fewer in total | `too-many` |
+
+It adds all the options or none. The store adds one more error, `spinning`. Length is counted in code points, so most emoji count as one character; some combined emoji count as several.
+
+## Wheel geometry
+
+- Angles are in degrees, clockwise from 12 o'clock. The SVG drawing area runs from -100 to 100 and the wheel's radius is 96.
+- `buildSlices` makes one slice per option. A single option is drawn as a full circle.
+- Labels run along the slice and are turned so they never read upside down. On the wheel they are cut to 16 characters; the option list shows them in full.
+- Eight slice colours repeat. If the last slice would match the first, it takes the second colour instead, because those two slices touch.
