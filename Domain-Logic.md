@@ -39,8 +39,8 @@ It adds all the options or none. The store adds one more error, `spinning`. Leng
 ## Wheel geometry
 
 - Angles are in degrees, clockwise from 12 o'clock. The SVG drawing area runs from -100 to 100 and the wheel's radius is 96.
-- `buildSlices` makes one slice per option. A single option is drawn as a full circle.
-- Labels run along the slice and are turned so they never read upside down. On the wheel they are cut to 16 characters; the option list shows them in full.
+- `buildSlices` makes one slice per option. A single option is drawn as a full circle, with its label below the hub. The wheel component turns that label back by the wheel's own rotation, so it stays level even when misfortune mode has left it on a wheel that has turned.
+- With two or more options, labels run along the slice and are turned so they never read upside down. On the wheel they are cut to 16 characters; the option list shows them in full.
 - `labelFontSize` sets the largest label size for the number of options. Then [label-fit.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/label-fit.ts), a helper beside the wheel component, shrinks long labels so they stay between the hub and the rim. Labels on one wheel can therefore differ in size.
 - That helper estimates each label's width by adding up its characters. The widths come from a table measured in Chrome on macOS, with some room to spare because every device has its own system font. Accents count as nothing, but vowel signs that sit beside their letter, as in Hindi or Tamil, do count.
 - The estimate leans towards too wide, so some labels are smaller than they could be. A label can still pass the rim in rare cases: on a device with an unusually wide font, or with some repeated letter and vowel sign pairs in Telugu, Kannada and Malayalam.
