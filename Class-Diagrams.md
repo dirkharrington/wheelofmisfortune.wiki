@@ -1,6 +1,6 @@
 # Class diagrams
 
-Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`3726535`](https://github.com/dirkharrington/wheelofmisfortune/commit/3726535dd63cb5fbfd68aefe336df486a4abf809).
+Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`67be014`](https://github.com/dirkharrington/wheelofmisfortune/commit/67be014a3048df0d09ed2d92c1ab35bb7d44f231).
 
 **Edit them:** download [class-diagrams.drawio](diagrams/class-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file. See [Contributing](Contributing#update-the-diagrams).
 
