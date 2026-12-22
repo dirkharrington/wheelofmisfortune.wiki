@@ -2,13 +2,15 @@
 
 ## Privacy
 
-- Your options never leave your device. There is no backend, account, analytics or advertising.
+- Your options and saved wheels never leave your device. There is no backend, account, analytics or advertising.
 - The app only downloads its own files, from the site it is hosted on. Its [security policy](Security#content-security-policy) blocks connections to anywhere else.
 - GitHub Pages hosts the files, so GitHub sees ordinary web requests such as your IP address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## What is saved
 
-One local storage entry, `wheelofmisfortune:v1`:
+There are two local storage entries.
+
+### The current wheel: `wheelofmisfortune:v1`
 
 ```json
 {
@@ -28,9 +30,25 @@ One local storage entry, `wheelofmisfortune:v1`:
 
 Each field is checked separately, so a damaged history doesn't lose the options. One bad entry in a list resets that whole list. The formal shape is in [storage.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage.schema.json) and the reasoning in [ADR 0004](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0004-persistence.md).
 
+### Saved wheels: `wheelofmisfortune:wheels:v1`
+
+```json
+{
+  "wheels": [
+    { "name": "Friday dinner", "options": [{ "label": "pizza" }, { "label": "tacos" }] }
+  ]
+}
+```
+
+- Up to 10 wheels. Names have 1 to 40 characters, at least one of them visible, and no two are the same ignoring case.
+- Each wheel is checked separately, so a damaged one is skipped and the others stay.
+- Before every change the app reads this entry again, so two open tabs don't overwrite each other's wheels. If it can't be read, nothing is written.
+
+The formal shape is in [saved-wheels.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/saved-wheels.schema.json) and the reasoning in [ADR 0005](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0005-saved-wheels.md).
+
 ## When storage doesn't work
 
-If the browser blocks storage or it is full, nothing breaks. The app works in memory and forgets changes when the page closes. It doesn't show a warning.
+If the browser blocks storage or it is full, nothing breaks. The app works in memory and forgets changes when the page closes. It doesn't show a warning for the current wheel. Saved wheels need storage, so that panel says when it can't read or save them.
 
 ## Shared address
 

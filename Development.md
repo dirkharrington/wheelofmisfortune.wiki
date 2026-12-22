@@ -18,9 +18,10 @@ Open http://localhost:4200. The service worker is off here; use a production bui
 | Command | What it does |
 |---|---|
 | `npm start` | Development server with live reload |
+| `npm run check` | Lint, format, types, unit and policy tests and the build, all at the same time (about 3 seconds) |
 | `npm run lint` | ESLint, including template accessibility rules |
 | `npm run typecheck` | TypeScript for the app, unit tests and e2e tests |
-| `npm run test:ci` | Unit tests with the 100% coverage gate, then policy tests |
+| `npm run test:ci` | Unit tests with the 100% coverage gate, and policy tests |
 | `npm run e2e` | Builds the app, then runs Playwright on desktop and phone sizes |
 | `npm run build` | Production build in `dist/` |
 | `npm run format` | Formats the files with Prettier |
@@ -61,7 +62,7 @@ The Vitest extension isn't recommended: the unit tests run through the Angular C
 
 | Path | Contents |
 |---|---|
-| `src/app/` | The app: `domain/`, `storage/`, `platform/`, `wheel/`, `command-bar/`, and `testing/` for test doubles |
+| `src/app/` | The app: `domain/`, `storage/`, `platform/`, `wheel/`, `command-bar/`, `saved-wheels/`, and `testing/` for test doubles |
 | `src/styles.css` | Theme tokens and every style |
 | `src/index.html`, `src/index.prod.html` | Development and production pages; only production has the security policy |
 | `e2e/` | Playwright tests |

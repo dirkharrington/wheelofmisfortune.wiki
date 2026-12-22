@@ -8,7 +8,9 @@
 
 **Can I make one option more likely?** Not yet. Weighted options are on the [roadmap](Roadmap).
 
-**Can I save several wheels or share one?** Not yet. Saved wheels are on the roadmap.
+**Can I save several wheels?** Yes, up to 10. See [Save wheels for later](User-Guide#save-wheels-for-later).
+
+**Can I share a wheel?** Not yet. Saved wheels stay in the browser you saved them in.
 
 **Is it connected to a TV show?** No. The name is a parody, and the app uses no show's look, wording or marks.
 
@@ -21,6 +23,7 @@
 | My options are gone after closing the browser | Private window, cleared site data, or storage blocked for the site | Use a normal window and allow site storage |
 | My options are different on another device | Each browser keeps its own copy | Add them there too |
 | The wheel shows the sample chores again | There was no saved list, or it was damaged | Add your options again |
+| "Saved wheels can't be read" | The browser blocks storage for the site | Allow site storage, then reload |
 | The wheel doesn't animate | Your device asks for reduced motion | Change that setting on your device if you want the animation |
 | I still see the old version after an update | The new version downloads in the background | Close every tab of the app, then open it again |
 | It doesn't open offline | The first visit hadn't finished downloading | Open it online, wait about 30 seconds, then try again |

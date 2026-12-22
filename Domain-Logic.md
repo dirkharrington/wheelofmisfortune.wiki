@@ -1,6 +1,6 @@
 # Domain logic
 
-Three modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
+Four modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
 
 ## Fair spins
 
@@ -19,10 +19,10 @@ Decision record: [ADR 0003](https://github.com/dirkharrington/wheelofmisfortune/
 
 `normalizeLabel` cleans each label before anything else:
 
-1. Put the text in Unicode NFC form, so accented letters compare the same however they were typed.
-2. Turn control characters into spaces.
-3. Remove invisible text-direction characters, which could make a label display differently from what it says.
-4. Reduce runs of spaces to one, and trim the ends.
+1. Turn control characters into spaces.
+2. Remove invisible text-direction characters, which could make a label display differently from what it says.
+3. Reduce runs of spaces to one, and trim the ends.
+4. Put the text in Unicode NFC form, so accented letters compare the same however they were typed. This goes last, because removing a character can bring a letter and its accent together.
 
 `parseOptions` then checks, in this order:
 
@@ -35,6 +35,19 @@ Decision record: [ADR 0003](https://github.com/dirkharrington/wheelofmisfortune/
 | 24 options or fewer in total | `too-many` |
 
 It adds all the options or none. The store adds one more error, `spinning`. Length is counted in code points, so most emoji count as one character; some combined emoji count as several.
+
+## Saved wheel names
+
+`checkSave` cleans a name the same way, then checks in this order:
+
+| Check | Error code |
+|---|---|
+| At least one visible character | `empty-name` |
+| 40 code points or fewer | `name-too-long` |
+| The wheel has an option | `no-options` |
+| Fewer than 10 wheels, unless the name replaces one | `full` |
+
+Input over 400 UTF-16 code units is `name-too-long` before any cleaning. Unlike options, names can contain commas.
 
 ## Wheel geometry
 

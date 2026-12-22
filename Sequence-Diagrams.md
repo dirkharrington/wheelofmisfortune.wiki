@@ -2,11 +2,13 @@
 
 What happens, in order, for each main flow. The diagrams match the code at commit [`67be014`](https://github.com/dirkharrington/wheelofmisfortune/commit/67be014a3048df0d09ed2d92c1ab35bb7d44f231).
 
+Two exceptions: diagram 9 shows an earlier CI with a separate build ([how it works now](CI-and-Deployment)), and diagram 10 is newer and written in this page itself.
+
 **Edit them:** download [sequence-diagrams.drawio](diagrams/sequence-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file.
 
 Solid arrows are calls, dashed arrows are returns. Boxes marked `alt`, `opt`, `loop` and `break` show choices, optional steps, repeats and early exits.
 
-**Jump to:** [Start-up](#1-start-up) · [Add options](#2-add-options) · [Spin](#3-spin-the-wheel) · [Remove and clear](#4-remove-clear-and-misfortune-mode) · [Theme](#5-change-the-theme) · [Keyboard](#6-keyboard-shortcuts) · [Saved state](#7-read-and-write-saved-state) · [Offline](#8-offline-use-and-updates) · [Build and deploy](#9-from-pull-request-to-live-site)
+**Jump to:** [Start-up](#1-start-up) · [Add options](#2-add-options) · [Spin](#3-spin-the-wheel) · [Remove and clear](#4-remove-clear-and-misfortune-mode) · [Theme](#5-change-the-theme) · [Keyboard](#6-keyboard-shortcuts) · [Saved state](#7-read-and-write-saved-state) · [Offline](#8-offline-use-and-updates) · [Build and deploy](#9-from-pull-request-to-live-site) · [Save a wheel](#10-save-a-wheel-with-two-tabs-open)
 
 ## 1. Start-up
 
@@ -55,3 +57,27 @@ The service worker runs only in the production build.
 More in [CI and deployment](CI-and-Deployment).
 
 ![Sequence 9: checks on a pull request, then checks, build and deploy on main](diagrams/sequence-9-build-and-deploy.png)
+
+## 10. Save a wheel with two tabs open
+
+The store reads storage again before it writes, so a wheel saved in another tab is kept. A name another tab has just taken is refused once.
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant Panel as SavedWheels
+  participant Store as SavedWheelsStore
+  participant Storage as Local storage
+  User->>Panel: types a name, presses Enter
+  Panel->>Store: save(name, replace)
+  Store->>Storage: read the saved wheels again
+  alt storage can't be read
+    Store-->>Panel: refused (storage), nothing written
+  else another tab has taken the name
+    Store-->>Panel: refused (exists), the button now says Replace
+  else allowed
+    Store->>Storage: write the whole list
+    Store-->>Panel: saved, or replaced with Undo
+  end
+  Panel-->>User: message under the name field
+```

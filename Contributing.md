@@ -7,9 +7,7 @@
 3. Run the checks:
    ```bash
    npm run format
-   npm run lint
-   npm run typecheck
-   npm run test:ci
+   npm run check
    npm run e2e
    ```
 4. Open a pull request that says what changed and why.
@@ -20,7 +18,7 @@
 | Change | Also do |
 |---|---|
 | A signature in [contracts/modules.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/modules.md) | Update the contract and its version, and say so in the pull request |
-| Saved data | Update [storage.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage.schema.json) and write an [ADR](Decisions) |
+| Saved data | Update [storage.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage.schema.json) or [saved-wheels.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/saved-wheels.schema.json) and write an [ADR](Decisions) |
 | The security policy | Change `docs/security/csp.md` and `src/index.prod.html` together |
 | A new image, sound or font | Add a row to [ASSETS.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/ASSETS.md); CC0 or public domain only |
 | A new dependency | Explain why it is needed, and check its age and publisher |

@@ -37,13 +37,14 @@ They fail when:
 - code bypasses Angular's sanitisation
 - a slice colour doesn't give its label enough contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
 - a media file has no licence row in `ASSETS.md`
+- CI would skip one of the Playwright projects
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, misfortune mode, removing, saving, themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, misfortune mode, removing, saving, saved wheels (two tabs included), themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
 ```bash
 npm run e2e                                  # both sizes
-npx playwright test --project=phone          # one size
+npx playwright test --project='phone*'       # one size, spin animation included
 npx playwright test e2e/wheel.spec.ts --ui   # interactive
 ```
