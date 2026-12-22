@@ -36,6 +36,27 @@ node scripts/serve-dist.mjs 4173
 
 Open http://localhost:4173/wheelofmisfortune/.
 
+## VS Code
+
+The repository has a [`.vscode`](https://github.com/dirkharrington/wheelofmisfortune/tree/main/.vscode) folder with shared settings. After `npm ci`, open the project folder and mark it as trusted. Then accept the two prompts: one to install the recommended extensions, one to use the project's TypeScript version.
+
+- **On save:** files are formatted with Prettier. ESLint marks problems in TypeScript and templates.
+- **Debug:** press **F5** to start the development server and open the app in Chrome with the debugger attached. The server keeps running after you stop debugging, so close its terminal when you're done.
+- **Tasks:** choose **Terminal > Run Task**.
+
+| Task | Runs |
+|---|---|
+| Start dev server | `npm start` |
+| Build (the default build task) | `npm run build` |
+| Test with coverage (the default test task) | `npm run test:ci` |
+| Browser tests | `npm run e2e` |
+| Lint | `npm run lint` |
+| Typecheck | `npm run typecheck` |
+
+Type errors from the development server appear in its terminal. To list them in the Problems panel, run **Typecheck**.
+
+The Vitest extension isn't recommended: the unit tests run through the Angular CLI, and the repository has no Vitest config file for the extension to read.
+
 ## Layout
 
 | Path | Contents |
@@ -47,6 +68,7 @@ Open http://localhost:4173/wheelofmisfortune/.
 | `tests/` | Policy tests for assets, styles and build output |
 | `scripts/` | Build check, local server, version pinning |
 | `contracts/` | Module and storage contracts |
+| `.vscode/` | Shared editor settings, tasks and debugger setup |
 | `docs/` | Decision records and security notes |
 
 ## Project rules
