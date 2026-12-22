@@ -33,4 +33,6 @@ Listed with an owner and a point to revisit them in [accepted-risks.md](https://
 
 ## Report a vulnerability
 
-Don't put details in a public issue. If the repository's [Security tab](https://github.com/dirkharrington/wheelofmisfortune/security) offers **Report a vulnerability**, use that. Otherwise open an issue that only asks for a private contact.
+Report it privately: open the [private report form](https://github.com/dirkharrington/wheelofmisfortune/security/advisories/new), or choose **Report a vulnerability** on the repository's [Security tab](https://github.com/dirkharrington/wheelofmisfortune/security). You need a GitHub account. Only you and the maintainer can see the report.
+
+Please don't put details in a public issue. Say what you found, how to reproduce it, and which browser you used.
