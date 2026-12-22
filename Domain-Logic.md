@@ -42,5 +42,7 @@ It adds all the options or none. The store adds one more error, `spinning`. Leng
 - `buildSlices` makes one slice per option. A single option is drawn as a full circle.
 - Labels run along the slice and are turned so they never read upside down. On the wheel they are cut to 16 characters; the option list shows them in full.
 - `labelFontSize` sets the largest label size for the number of options. Then [label-fit.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/label-fit.ts), a helper beside the wheel component, shrinks long labels so they stay between the hub and the rim. Labels on one wheel can therefore differ in size.
-- That helper estimates each label's width from its characters, using the widths of a wide bold font, because every device has its own system font. A label made mostly of a few rare, very wide characters can still pass the rim.
+- That helper estimates each label's width by adding up its characters. The widths come from a table measured in Chrome on macOS, with some room to spare because every device has its own system font. Accents count as nothing, but vowel signs that sit beside their letter, as in Hindi or Tamil, do count.
+- The estimate leans towards too wide, so some labels are smaller than they could be. A label can still pass the rim in rare cases: on a device with an unusually wide font, or with some repeated letter and vowel sign pairs in Telugu, Kannada and Malayalam.
+- To change the table, edit `WIDTHS` in that file. The first matching row wins, so specific rows go above general ones. The e2e layout test measures the drawn labels.
 - Eight slice colours repeat. If the last slice would match the first, it takes the second colour instead, because those two slices touch.
