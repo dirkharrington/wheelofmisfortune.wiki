@@ -29,7 +29,10 @@ The exact policy, and the reason for each part, is in [csp.md](https://github.co
 
 ## Accepted risks
 
-Listed with an owner and a point to revisit them in [accepted-risks.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/accepted-risks.md). The current one is the [shared Pages address](Storage-and-Privacy#shared-address).
+Listed with an owner and a point to revisit them in [accepted-risks.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/accepted-risks.md). There are two:
+
+- **Shared address:** other Pages sites on the same account can read this app's saved data. See [shared address](Storage-and-Privacy#shared-address).
+- **Framing:** any site can show the app in a frame and try to trick a visitor into clicking it, because GitHub Pages can't send the header that prevents it. The app has no accounts, so a tricked click could at most change or clear what the app has saved in that browser.
 
 ## Report a vulnerability
 
