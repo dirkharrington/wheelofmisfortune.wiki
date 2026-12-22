@@ -1,6 +1,6 @@
 # Class diagrams
 
-Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`61e872b`](https://github.com/dirkharrington/wheelofmisfortune/commit/61e872b8ff247423a06f431f9c6cbd01567f9e80).
+Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`59761b1`](https://github.com/dirkharrington/wheelofmisfortune/commit/59761b139d9fc8a3b0810e3daa8706db4da05f1f).
 
 **Edit them:** download [class-diagrams.drawio](diagrams/class-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file. See [Contributing](Contributing#update-the-diagrams).
 
@@ -20,9 +20,9 @@ Every production unit and its dependencies. The domain modules never point back 
 
 ## 2. Components and store
 
-`App` creates `Wheel` and `CommandBar`. `Wheel` only takes inputs. `CommandBar` talks to the store directly.
+`App` creates `Wheel` and `CommandBar`. `Wheel` only takes inputs, and uses `label-fit` to size its labels. `CommandBar` talks to the store directly.
 
-![Class diagram 2: members of App, Wheel, CommandBar and WheelStore](diagrams/class-2-components-and-store.png)
+![Class diagram 2: members of App, Wheel, CommandBar, WheelStore and label-fit](diagrams/class-2-components-and-store.png)
 
 ## 3. Domain logic and saved state
 

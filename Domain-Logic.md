@@ -41,4 +41,6 @@ It adds all the options or none. The store adds one more error, `spinning`. Leng
 - Angles are in degrees, clockwise from 12 o'clock. The SVG drawing area runs from -100 to 100 and the wheel's radius is 96.
 - `buildSlices` makes one slice per option. A single option is drawn as a full circle.
 - Labels run along the slice and are turned so they never read upside down. On the wheel they are cut to 16 characters; the option list shows them in full.
+- `labelFontSize` sets the largest label size for the number of options. Then [label-fit.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/label-fit.ts), a helper beside the wheel component, shrinks long labels so they stay between the hub and the rim. Labels on one wheel can therefore differ in size.
+- That helper estimates each label's width from its characters, using the widths of a wide bold font, because every device has its own system font. A label made mostly of a few rare, very wide characters can still pass the rim.
 - Eight slice colours repeat. If the last slice would match the first, it takes the second colour instead, because those two slices touch.

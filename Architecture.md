@@ -10,7 +10,7 @@ Full detail: [class diagrams](Class-Diagrams) and [sequence diagrams](Sequence-D
 
 | Part | Files | Job |
 |---|---|---|
-| Components | [app.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/app.ts), [wheel/wheel.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/wheel.ts), [command-bar/](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/command-bar/command-bar.ts) | Show state and pass user actions to the store |
+| Components | [app.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/app.ts), [wheel/wheel.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/wheel.ts), [command-bar/](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/command-bar/command-bar.ts) | Show state and pass user actions to the store. [label-fit.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/label-fit.ts) sizes the wheel's labels |
 | Store | [wheel/wheel.store.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/wheel/wheel.store.ts) | Hold all wheel state as signals, make every change, save it |
 | Domain | [options.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/options.ts), [random.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/random.ts), [wheel-geometry.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/wheel-geometry.ts) | Pure functions: label rules, the random draw, the drawing maths |
 | Storage | [persisted-state.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/storage/persisted-state.ts) | Read, check and write the saved state |

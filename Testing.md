@@ -40,7 +40,7 @@ They fail when:
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, misfortune mode, removing, saving, themes, keyboard, layout, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, misfortune mode, removing, saving, themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
 ```bash
 npm run e2e                                  # both sizes

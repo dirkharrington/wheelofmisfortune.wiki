@@ -1,6 +1,6 @@
 # Sequence diagrams
 
-What happens, in order, for each main flow. The diagrams match the code at commit [`61e872b`](https://github.com/dirkharrington/wheelofmisfortune/commit/61e872b8ff247423a06f431f9c6cbd01567f9e80).
+What happens, in order, for each main flow. The diagrams match the code at commit [`59761b1`](https://github.com/dirkharrington/wheelofmisfortune/commit/59761b139d9fc8a3b0810e3daa8706db4da05f1f).
 
 **Edit them:** download [sequence-diagrams.drawio](diagrams/sequence-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file.
 
