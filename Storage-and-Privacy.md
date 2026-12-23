@@ -8,34 +8,32 @@
 
 ## What is saved
 
-There are two local storage entries.
+There are three local storage entries. The reasoning is in [ADR 0006](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0006-option-model-and-storage.md).
 
-### The current wheel: `wheelofmisfortune:v1`
+### The current wheel: `wheelofmisfortune:v2`
 
 ```json
 {
-  "options": ["pizza", "tacos"],
+  "options": [{ "label": "pizza", "weight": 2 }, { "label": "tacos", "paused": true }],
   "eliminate": false,
-  "history": [{ "label": "tacos", "atMs": 1797890298000 }],
-  "theme": "system"
+  "history": [{ "label": "tacos", "atMs": 1797890298000 }]
 }
 ```
 
 | Field | Rule | If missing or invalid |
 |---|---|---|
-| `options` | Up to 24 labels that pass the [option rules](Domain-Logic#options) | The six sample chores |
+| `options` | Up to 24 options whose labels pass the [option rules](Domain-Logic#options). `weight` is 1 to 10; 1 is left out. `paused` is left out unless it is `true` | The six sample chores |
 | `eliminate` | `true` or `false` | `false` |
 | `history` | Up to 10 entries, newest first; `atMs` is milliseconds since 1970 | Empty |
-| `theme` | `system`, `light` or `dark` | `system` |
 
-Each field is checked separately, so a damaged history doesn't lose the options. One bad entry in a list resets that whole list. The formal shape is in [storage.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage.schema.json) and the reasoning in [ADR 0004](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0004-persistence.md).
+Each field is checked separately, so a damaged history doesn't lose the options. One bad entry in a list resets that whole list. The formal shape is in [storage-v2.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage-v2.schema.json) and the reasoning in [ADR 0004](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0004-persistence.md).
 
-### Saved wheels: `wheelofmisfortune:wheels:v1`
+### Saved wheels: `wheelofmisfortune:wheels:v2`
 
 ```json
 {
   "wheels": [
-    { "name": "Friday dinner", "options": [{ "label": "pizza" }, { "label": "tacos" }] }
+    { "name": "Friday dinner", "options": [{ "label": "pizza", "weight": 2 }, { "label": "tacos" }] }
   ]
 }
 ```
@@ -44,7 +42,23 @@ Each field is checked separately, so a damaged history doesn't lose the options.
 - Each wheel is checked separately, so a damaged one is skipped and the others stay.
 - Before every change the app reads this entry again, so two open tabs don't overwrite each other's wheels. If it can't be read, nothing is written.
 
-The formal shape is in [saved-wheels.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/saved-wheels.schema.json) and the reasoning in [ADR 0005](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0005-saved-wheels.md).
+The formal shape is in [saved-wheels-v2.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/saved-wheels-v2.schema.json) and the reasoning in [ADR 0005](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0005-saved-wheels.md).
+
+### Settings: `wheelofmisfortune:settings:v1`
+
+```json
+{ "theme": "system" }
+```
+
+`theme` is `system`, `light` or `dark`. Settings the app doesn't know are kept, so an older version can't wipe a newer one's. The formal shape is in [settings.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/settings.schema.json).
+
+### Data from earlier versions
+
+Before the December 2026 update the entries were `wheelofmisfortune:v1` (which held the theme too) and `wheelofmisfortune:wheels:v1`.
+
+- The app reads an old entry only while the new one doesn't exist. It never changes or deletes it.
+- So the old copy stays on your device, including options and wheels you have deleted since. Clearing the site's data removes it. A later release will remove it once the new copy is safely stored.
+- An old option called "dishes x2" keeps that name. It doesn't become a weight.
 
 ## When storage doesn't work
 

@@ -22,7 +22,8 @@ The eight slice colours, `--wom-slice-0` to `--wom-slice-7`, are the same in bot
 ## Accessibility
 
 - **Keyboard:** every action works without a mouse. See [shortcuts](User-Guide#keyboard-shortcuts).
-- **Screen readers:** the wheel is announced as an image that lists its options. Results and option-bar messages are read out when they change.
+- **Screen readers:** the wheel is announced as an image that lists its options and their weights. Results and option-bar messages are read out when they change.
 - **Motion:** with reduced motion set, the wheel doesn't animate.
 - **Colour:** slice labels meet WCAG AA contrast, and every option is also listed as text.
-- **Checks:** axe runs on the default page, after a spin with an error showing, and on an empty wheel. Lint rules cover the templates.
+- **Focus:** when a button you pressed disappears, focus moves to Undo or back to the row, never to the page, where <kbd>Space</kbd> would spin.
+- **Checks:** axe runs on the main page states, among them an open edit with an error, a paused option, Undo showing, and an empty wheel. Lint rules cover the templates.

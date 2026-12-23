@@ -2,11 +2,11 @@
 
 ## Questions
 
-**Is it really fair?** Yes. Every option has the same chance on every spin. The winner is drawn with the browser's cryptographic random generator before the wheel starts to move. See [Domain logic](Domain-Logic#fair-spins).
+**Is it really fair?** Yes. Every option has the same chance on every spin, unless you give it a [weight](User-Guide#make-an-option-more-likely). Then its chance matches the size of its slice. The winner is drawn with the browser's cryptographic random generator before the wheel starts to move. See [Domain logic](Domain-Logic#fair-spins).
 
-**The same option won twice. Is that a bug?** No. Spins don't remember earlier results, so repeats are normal. With 6 options, the last winner has a 1 in 6 chance of winning again. Turn on misfortune mode if you don't want repeats.
+**The same option won twice. Is that a bug?** No. Spins don't remember earlier results, so repeats are normal. With 6 equal options, the last winner has a 1 in 6 chance of winning again. Turn on misfortune mode if you don't want repeats.
 
-**Can I make one option more likely?** Not yet. Weighted options are on the [roadmap](Roadmap).
+**Can I make one option more likely?** Yes. End it with `x2` to `x10`. See [Make an option more likely](User-Guide#make-an-option-more-likely).
 
 **Can I save several wheels?** Yes, up to 10. See [Save wheels for later](User-Guide#save-wheels-for-later).
 
@@ -18,12 +18,13 @@
 
 | Problem | Cause | Fix |
 |---|---|---|
-| **Spin** is greyed out | Fewer than two options, or the wheel is spinning | Add options, or wait |
+| **Spin** is greyed out | Fewer than two options that aren't paused, or the wheel is spinning | Add or resume options, or wait |
 | I clicked × quickly and only one option went | Fast clicks in one spot count as one | Pause briefly between clicks |
 | Space doesn't spin | A field, button or link has focus | Click an empty part of the page, then press Space |
 | My options are gone after closing the browser | Private window, cleared site data, or storage blocked for the site | Use a normal window and allow site storage |
 | My options are different on another device | Each browser keeps its own copy | Add them there too |
-| The wheel shows the sample chores again | There was no saved list, or it was damaged | Add your options again |
+| The wheel shows the sample chores again | There was no saved list, it was damaged, or the browser couldn't read it this time | Reload before you change anything, in case it was only a failed read. Otherwise add your options again |
+| A change I made is missing in the updated app | It was made in a tab still running the old version | Close or reload every other tab, then make the change again |
 | "Saved wheels can't be read" | The browser blocks storage for the site | Allow site storage, then reload |
 | The wheel doesn't animate | Your device asks for reduced motion | Change that setting on your device if you want the animation |
 | I still see the old version after an update | The new version downloads in the background | Close every tab of the app, then open it again |

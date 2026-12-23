@@ -4,12 +4,6 @@ Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfo
 
 ## For users
 
-**Better options**
-
-- Undo for removing and clearing
-- Weighted options, such as `dishes x2`
-- Edit, pause, reorder, shuffle and sort options
-
 **Lists and sharing**
 
 - Paste a list with one option per line

@@ -8,6 +8,8 @@ Two exceptions: diagram 9 shows an earlier CI with a separate build ([how it wor
 
 Solid arrows are calls, dashed arrows are returns. Boxes marked `alt`, `opt`, `loop` and `break` show choices, optional steps, repeats and early exits.
 
+Diagrams 1 to 9 show the app before weights, editing, pausing, reordering, undo and the settings store were added. The notes under each heading are current.
+
 **Jump to:** [Start-up](#1-start-up) · [Add options](#2-add-options) · [Spin](#3-spin-the-wheel) · [Remove and clear](#4-remove-clear-and-misfortune-mode) · [Theme](#5-change-the-theme) · [Keyboard](#6-keyboard-shortcuts) · [Saved state](#7-read-and-write-saved-state) · [Offline](#8-offline-use-and-updates) · [Build and deploy](#9-from-pull-request-to-live-site) · [Save a wheel](#10-save-a-wheel-with-two-tabs-open)
 
 ## 1. Start-up
@@ -30,11 +32,13 @@ The winner is known before the wheel moves. The history entry and the save happe
 
 ## 4. Remove, clear and misfortune mode
 
-Changes to the options are ignored during a spin. History and misfortune mode can change at any time.
+Changes to the options are ignored during a spin, and so is clearing the results. Misfortune mode can change at any time. Removing and clearing now offer Undo, which the diagram doesn't show.
 
 ![Sequence 4: removing an option, clearing all, clearing history, switching misfortune mode](diagrams/sequence-4-remove-and-clear.png)
 
 ## 5. Change the theme
+
+`SettingsStore` now holds and saves the theme, not `WheelStore`.
 
 ![Sequence 5: picking a theme, or the device changing its colour scheme](diagrams/sequence-5-theme.png)
 
@@ -43,6 +47,8 @@ Changes to the options are ignored during a spin. History and misfortune mode ca
 ![Sequence 6: Space spins, slash focuses the option bar, Escape clears it](diagrams/sequence-6-keyboard.png)
 
 ## 7. Read and write saved state
+
+The keys now end in `v2`, and the old ones are read only while the new ones don't exist. See [Storage and privacy](Storage-and-Privacy#data-from-earlier-versions).
 
 ![Sequence 7: reading saved state with fallbacks, and writing it after changes](diagrams/sequence-7-saved-state.png)
 

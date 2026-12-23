@@ -21,7 +21,7 @@ TestBed.configureTestingModule({ providers: [{ provide: PLATFORM, useValue: plat
 const store = TestBed.inject(WheelStore);
 store.spin();
 platform.flushTimers();             // finish the 4.2-second spin at once
-expect(store.result()).toBe(store.options()[2]);
+expect(store.result()).toBe(store.options()[2].label);
 ```
 
 Set `platform.storage = null`, or `failReads` and `failWrites` on `MemoryStorage`, to test blocked or full storage.
@@ -43,7 +43,7 @@ They fail when:
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, misfortune mode, removing, saving, saved wheels (two tabs included), themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, saved wheels (two tabs included), themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
 WebKit applies the policy's `upgrade-insecure-requests` rule to `http://localhost` too, so the app can't load from the test server there. The WebKit run leaves that one rule out of its test build; the live site keeps it.
 
