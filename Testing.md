@@ -5,6 +5,7 @@
 | Unit | Vitest through the Angular CLI, in jsdom | `src/app/**/*.spec.ts` | Logic and components, at 100% coverage |
 | Policy | `node --test` | `tests/` | Project rules: styles, colours, assets, security policy, contrast |
 | End to end | Playwright with Chromium | `e2e/` | Real behaviour at 1280×800 and at 360×780 with touch |
+| Other browsers | Playwright with Firefox and WebKit, weekly in CI | [playwright.browsers.config.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/playwright.browsers.config.ts) | The same e2e tests pass in Firefox, and in WebKit (Safari's engine) at desktop and phone size |
 | Accessibility | axe, inside the e2e tests | `e2e/a11y.spec.ts` | No axe violations in the tested states |
 | Build output | `scripts/check-dist.mjs` | `dist/` | The built page is safe to ship |
 
@@ -36,12 +37,15 @@ They fail when:
 - the development and production pages differ in anything but that policy
 - code bypasses Angular's sanitisation
 - a slice colour doesn't give its label enough contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
+- a file, or its name, has a hidden text-direction character that makes code read differently from what runs
 - a media file has no licence row in `ASSETS.md`
 - CI would skip one of the Playwright projects
 
 ## End-to-end tests
 
 They cover adding, refusing, spinning, misfortune mode, removing, saving, saved wheels (two tabs included), themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+
+WebKit applies the policy's `upgrade-insecure-requests` rule to `http://localhost` too, so the app can't load from the test server there. The WebKit run leaves that one rule out of its test build; the live site keeps it.
 
 ```bash
 npm run e2e                                  # both sizes

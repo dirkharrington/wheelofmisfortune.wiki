@@ -10,6 +10,10 @@ GitHub Pages can't send custom headers, so the policy is a `<meta>` element, pla
 
 The exact policy, and the reason for each part, is in [csp.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/csp.md). A test and the build check both fail if the page and that document differ.
 
+### Trusted Types
+
+Browsers that support Trusted Types refuse plain text in the usual places where it could run as script or be parsed as HTML, such as `innerHTML` or a script's address. `import()` isn't covered; the policy limits it to the app's own origin. Only two policies may create trusted values: Angular's own, and [one for the service worker](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/platform/service-worker-script.ts) that always answers `ngsw-worker.js`. Other browsers ignore the rule.
+
 ## Handling input
 
 - Labels are cleaned, limited in length and checked before use. See [option rules](Domain-Logic#options).
@@ -25,6 +29,8 @@ The exact policy, and the reason for each part, is in [csp.md](https://github.co
 | osv-scanner, trivy, `npm audit` | Known vulnerabilities in dependencies |
 | zizmor | Unsafe workflow settings |
 | Registry signatures | Tampered packages |
+| Hidden-character test | Text-direction characters that disguise code (Trojan Source) |
+| Live-site check | A live file that differs from the checked build |
 | Dependabot alerts | Vulnerabilities published after a merge |
 
 ## Accepted risks

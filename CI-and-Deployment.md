@@ -10,7 +10,8 @@ The diagram shows an earlier version with a separate build before the deploy. Th
 |---|---|---|
 | [ci.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/ci.yml) | Pull requests, and called by `pages.yml` | Audits, lint, format, types, build, unit and policy tests, e2e |
 | [team-gates.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/team-gates.yml) | Pull requests, and called by `pages.yml` | zizmor, semgrep, gitleaks, osv-scanner, trivy |
-| [pages.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/pages.yml) | Push to `main`, or started by hand | Runs both of the above, then deploys the site that CI built and checked |
+| [pages.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/pages.yml) | Push to `main`, or started by hand | Runs both of the above, then deploys the site that CI built and checked, then checks the live site |
+| [browsers.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/browsers.yml) | Every Monday, by hand, and on pull requests that change the browser setup or the production page | The e2e tests in Firefox and WebKit. Not a required check |
 
 A deploy runs only if every CI job and security gate passes on `main`.
 
@@ -20,7 +21,7 @@ A pull request takes about a minute and a deploy about a minute and a half.
 
 - Independent checks run at the same time, through [scripts/parallel.mjs](https://github.com/dirkharrington/wheelofmisfortune/blob/main/scripts/parallel.mjs). It fails if any of them fails.
 - The site is built once. It is built, checked and uploaded before the lint tools run, so they can't change what is deployed.
-- The browser jobs download only the headless browser. Their fonts install in the background, with retries because the package mirror sometimes hangs.
+- The browser jobs download only the headless browser. Their fonts install in the background, with retries because the package mirror sometimes hangs. Later tries alternate with Ubuntu's main archive.
 - The two tests that wait for a real spin start first and overlap with the rest.
 
 Every job still checks package signatures before it runs any package's code. That costs 8 to 11 seconds a job and is kept on purpose.
@@ -33,6 +34,10 @@ Every job still checks package signatures before it runs any package's code. Tha
 - the page has inline scripts, inline styles or event handler attributes
 - the page loads anything from another site
 - a source map or a required file is wrong: maps must be absent, and the manifest and service worker present
+
+## After the site is published
+
+[check-live.mjs](https://github.com/dirkharrington/wheelofmisfortune/blob/main/scripts/check-live.mjs) downloads every file from the live site and compares it with a SHA-256 fingerprint that CI took of the checked build. Files that differ are tried again for about two minutes, because a new version can take a moment to arrive. If any still differ, the deploy run fails. The job that does this has no permission to deploy.
 
 ## Supply chain
 
@@ -49,6 +54,7 @@ Every job still checks package signatures before it runs any package's code. Tha
 | Format check | Run `npm run format` and commit |
 | E2E | The `playwright-report` artifact on the run, which includes traces |
 | Build-output gate | The `check-dist:` lines in the log |
+| Live site serves the checked build | The `live site:` lines name each file that differs. The site is already published at this point |
 | osv-scanner or `npm audit` | A dependency has a known vulnerability; update it |
 
 **Retry a deploy:** use **Re-run failed jobs**. If the job that builds the site failed, choose **Run workflow** on `main` instead, because running that job twice uploads the site twice and stops the deploy.

@@ -35,15 +35,4 @@ Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfo
 
 **Not planned:** accounts, cloud sync and live shared wheels. The app has no backend by design.
 
-## For the project
-
-These come first, before the features above.
-
-- Test fonts that install even when the package server is slow
-- The last two double-click bugs
-- A scan for hidden text-direction characters in the source
-- An automatic check of the live site after each deploy
-- Scheduled tests in Firefox and WebKit
-- Trusted Types in the security policy
-
 Have an idea? [Open an issue](https://github.com/dirkharrington/wheelofmisfortune/issues).
