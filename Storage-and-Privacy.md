@@ -2,7 +2,8 @@
 
 ## Privacy
 
-- Your options and saved wheels never leave your device. There is no backend, account, analytics or advertising.
+- Your options and saved wheels leave your device only when you export a file or copy a link. There is no backend, account, analytics or advertising.
+- A shared link holds the options in the part after `#`. Browsers don't send that part to the server, so GitHub doesn't see it. Anyone you give the link to can read it, and so can the service you send it through. A visited link can also stay in the browser's history.
 - The app only downloads its own files, from the site it is hosted on. Its [security policy](Security#content-security-policy) blocks connections to anywhere else.
 - GitHub Pages hosts the files, so GitHub sees ordinary web requests such as your IP address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
@@ -24,7 +25,7 @@ There are three local storage entries. The reasoning is in [ADR 0006](https://gi
 |---|---|---|
 | `options` | Up to 24 options whose labels pass the [option rules](Domain-Logic#options). `weight` is 1 to 10; 1 is left out. `paused` is left out unless it is `true` | The six sample chores |
 | `eliminate` | `true` or `false` | `false` |
-| `history` | Up to 10 entries, newest first; `atMs` is milliseconds since 1970 | Empty |
+| `history` | Up to 10 entries, newest first; `atMs` is milliseconds since 1970, up to the last moment JavaScript can hold | Empty |
 
 Each field is checked separately, so a damaged history doesn't lose the options. One bad entry in a list resets that whole list. The formal shape is in [storage-v2.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/storage-v2.schema.json) and the reasoning in [ADR 0004](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0004-persistence.md).
 
@@ -56,13 +57,30 @@ The formal shape is in [saved-wheels-v2.schema.json](https://github.com/dirkharr
 
 Before the December 2026 update the entries were `wheelofmisfortune:v1` (which held the theme too) and `wheelofmisfortune:wheels:v1`.
 
-- The app reads an old entry only while the new one doesn't exist. It never changes or deletes it.
-- So the old copy stays on your device, including options and wheels you have deleted since. Clearing the site's data removes it. A later release will remove it once the new copy is safely stored.
+- The first start of the current version copies them to the new entries. A later start removes them, once it finds every new entry stored and usable.
+- If a read or write fails, or a new entry is damaged, the old copy stays.
+- It also stays while the current list may be the sample chores stored over your own. That is when the list holds a sample that wasn't in the old list, or when it has a sample and lacks something the old list had.
+- Clearing the site's data removes everything.
+- In rare cases something goes with the old copy that the new one lacks, such as old results after a failed read. ADR 0006, point 17, lists them all.
 - An old option called "dishes x2" keeps that name. It doesn't become a weight.
 
 ## When storage doesn't work
 
-If the browser blocks storage or it is full, nothing breaks. The app works in memory and forgets changes when the page closes. It doesn't show a warning for the current wheel. Saved wheels need storage, so that panel says when it can't read or save them.
+Nothing breaks: the app works in memory and forgets changes when the page closes.
+
+- **Storage is blocked or full:** the **Options** panel says that changes can't be saved.
+- **The saved options can't be read at the start:** the panel says so, and the app doesn't write the current wheel again until you reload. Otherwise the sample chores could be saved over your own list.
+- **Saved wheels** need storage, so that panel says when it can't read or save them.
+
+## Wheel files and links
+
+Both use one format, described in [portable-wheels.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/portable-wheels.schema.json) and [ADR 0007](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0007-sharing-by-file-and-link.md).
+
+| | File | Link |
+|---|---|---|
+| Holds | Every saved wheel: name, order, weights, pauses | The wheel on screen: labels and weights |
+| Size limit | 131,072 bytes | 10,000 characters, from the `#` on |
+| Leaves out | The current wheel, results and settings | The name and paused options |
 
 ## Shared address
 

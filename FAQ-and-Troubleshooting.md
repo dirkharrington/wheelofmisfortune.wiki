@@ -10,7 +10,9 @@
 
 **Can I save several wheels?** Yes, up to 10. See [Save wheels for later](User-Guide#save-wheels-for-later).
 
-**Can I share a wheel?** Not yet. Saved wheels stay in the browser you saved them in.
+**Can I share a wheel?** Yes. Copy a link to the wheel on screen, or export your saved wheels to a file. See [Share a wheel by link](User-Guide#share-a-wheel-by-link).
+
+**Is it safe to open a shared link?** Nothing changes until you click **Use this wheel**, and you see every option and its chance first. A link can only hold a list of options.
 
 **Is it connected to a TV show?** No. The name is a parody, and the app uses no show's look, wording or marks.
 
@@ -22,8 +24,12 @@
 | I clicked × quickly and only one option went | Fast clicks in one spot count as one | Pause briefly between clicks |
 | Space doesn't spin | A field, button or link has focus | Click an empty part of the page, then press Space |
 | My options are gone after closing the browser | Private window, cleared site data, or storage blocked for the site | Use a normal window and allow site storage |
-| My options are different on another device | Each browser keeps its own copy | Add them there too |
-| The wheel shows the sample chores again | There was no saved list, it was damaged, or the browser couldn't read it this time | Reload before you change anything, in case it was only a failed read. Otherwise add your options again |
+| My options are different on another device | Each browser keeps its own copy | [Copy a link](User-Guide#share-a-wheel-by-link) or [move your saved wheels in a file](User-Guide#move-saved-wheels-to-another-browser) |
+| The wheel shows the sample chores again | There was no saved list, or it was damaged | Add your options again, or load a saved wheel |
+| "Your saved options can't be read, so changes here aren't kept." | The browser couldn't read its storage when the app started | Reload the page. Your list is still there: the app doesn't write over it until then |
+| "Changes can't be saved: this browser's storage is blocked or full." | A private window, blocked storage or no space left | Allow site storage or free some space |
+| "The wheel is switched off inside another site's frame." | Another site shows the app inside its own page | Click the link to open the app in its own tab |
+| A link or file is refused | It is damaged, or breaks a rule | See the [messages](User-Guide#share-a-wheel-by-link) |
 | A change I made is missing in the updated app | It was made in a tab still running the old version | Close or reload every other tab, then make the change again |
 | "Saved wheels can't be read" | The browser blocks storage for the site | Allow site storage, then reload |
 | The wheel doesn't animate | Your device asks for reduced motion | Change that setting on your device if you want the animation |

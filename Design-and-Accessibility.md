@@ -26,4 +26,5 @@ The eight slice colours, `--wom-slice-0` to `--wom-slice-7`, are the same in bot
 - **Motion:** with reduced motion set, the wheel doesn't animate.
 - **Colour:** slice labels meet WCAG AA contrast, and every option is also listed as text.
 - **Focus:** when a button you pressed disappears, focus moves to Undo or back to the row, never to the page, where <kbd>Space</kbd> would spin.
-- **Checks:** axe runs on the main page states, among them an open edit with an error, a paused option, Undo showing, and an empty wheel. Lint rules cover the templates.
+- **Questions:** when an import preview or a shared wheel appears, focus moves to its heading.
+- **Checks:** axe runs on the main page states, among them an open edit with an error, a paused option, Undo showing, an empty wheel, an import preview and a shared wheel's offer. Lint rules cover the templates.

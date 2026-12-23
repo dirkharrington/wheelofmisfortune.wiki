@@ -1,6 +1,6 @@
 # Domain logic
 
-Five modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
+Seven modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
 
 ## Fair spins
 
@@ -30,7 +30,7 @@ Paused options are left out before the draw. `shuffled` puts each option into a 
 
 | Check | Error code |
 |---|---|
-| Whole input is 400 UTF-16 code units or fewer | `input-too-long` |
+| Whole input is 2,400 UTF-16 code units or fewer | `input-too-long` |
 | At least one part is not blank | `empty` |
 | A weight, if typed, is 1 to 10 | `weight-range` |
 | Each label has a visible character | `empty` |
@@ -38,11 +38,11 @@ Paused options are left out before the draw. `shuffled` puts each option into a 
 | No duplicates, ignoring case | `duplicate` |
 | 24 options or fewer in total | `too-many` |
 
-It adds all the options or none. The store adds one more error, `spinning`. Length is counted in code points, so most emoji count as one character; some combined emoji count as several.
+Commas and line breaks both separate options. It adds all the options or none. The store adds one more error, `spinning`. Length is counted in code points, so most emoji count as one character; some combined emoji count as several.
 
 A weight is a space, then `x` or `×`, then digits, at the very end. Only typed text is read this way: a stored label that ends in `x2` stays a label. `formatOption` does the reverse, and adds `x1` where a label would otherwise read as a weight.
 
-`parseEdit` checks an edited option the same way. It adds two errors: `several`, for text with a comma, and `missing`, for an option that is no longer in the list.
+`parseEdit` checks an edited option the same way, with a limit of 400 code units. It adds two errors: `several`, for text with a comma, and `missing`, for an option that is no longer in the list.
 
 ## Saved wheel names
 
@@ -56,6 +56,16 @@ A weight is a space, then `x` or `×`, then digits, at the very end. Only typed 
 | Fewer than 10 wheels, unless the name replaces one | `full` |
 
 Input over 400 UTF-16 code units is `name-too-long` before any cleaning. Unlike options, names can contain commas.
+
+## Files and links
+
+[portable.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/portable.ts) is the only reader and writer of the shared format ([ADR 0007](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0007-sharing-by-file-and-link.md)). A link is the same JSON as a file, in base64url after `#wheel=`.
+
+Readers check in a fixed order: size, decoding, `JSON.parse`, the format and version, then every wheel. The first problem refuses everything, with one of these codes: `too-large`, `damaged`, `not-a-wheel`, `newer-version` or `broken-rule`.
+
+`isShareableLabel` and `isShareableName` are stricter than the rules for typing. They refuse hidden characters, except inside an emoji that Unicode lists and the joiners that some scripts spell with, such as Arabic, Bengali and Sinhala. The writers check first, so whatever the app exports it can import.
+
+`planImport` works out which wheels an import adds, replaces or leaves as they are. The preview shows that plan. The store then plans again on what is stored at that moment, and refuses if a wheel would be replaced that the preview didn't show.
 
 ## Wheel geometry
 

@@ -4,14 +4,6 @@ Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfo
 
 ## For users
 
-**Lists and sharing**
-
-- Paste a list with one option per line
-- Rename and reorder saved wheels
-- Starter wheels
-- Export and import saved wheels as a file
-- Share a wheel by link
-
 **Draws and show**
 
 - Skip the animation, or choose how long a spin takes

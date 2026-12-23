@@ -1,10 +1,10 @@
 # Wheel of Misfortune
 
-A decision wheel for the desktop that also works on phones. Type the options, press Space, and let fate decide who takes out the trash. It works offline, remembers your wheel and needs no account.
+A decision wheel for the desktop that also works on phones. Type the options, press Space, and let fate decide who takes out the trash. Save your lists, share one by link, and use it offline. It remembers your wheel and needs no account.
 
 **[Open the app](https://dirkharrington.github.io/wheelofmisfortune/)** · [Source code](https://github.com/dirkharrington/wheelofmisfortune)
 
-![The wheel with six chores on the left; the option bar, option list and recent results on the right](images/app-desktop.png)
+![The wheel with six chores on the left; the option bar, option list, starter wheels and the button to copy a link on the right](images/app-desktop.png)
 
 ## Find what you need
 
