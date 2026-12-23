@@ -8,7 +8,7 @@ Two exceptions: diagram 9 shows an earlier CI with a separate build ([how it wor
 
 Solid arrows are calls, dashed arrows are returns. Boxes marked `alt`, `opt`, `loop` and `break` show choices, optional steps, repeats and early exits.
 
-Diagrams 1 to 9 show the app before weights, editing, pausing, reordering, undo, the settings store, sharing, the frame check, skipping and sound were added. The notes under each heading are current.
+Diagrams 1 to 9 show the app before weights, editing, pausing, reordering, undo, the settings store, sharing, the frame check, skipping, sound and the update prompt were added. The notes under each heading are current.
 
 **Jump to:** [Start-up](#1-start-up) · [Add options](#2-add-options) · [Spin](#3-spin-the-wheel) · [Remove and clear](#4-remove-clear-and-misfortune-mode) · [Theme](#5-change-the-theme) · [Keyboard](#6-keyboard-shortcuts) · [Saved state](#7-read-and-write-saved-state) · [Offline](#8-offline-use-and-updates) · [Build and deploy](#9-from-pull-request-to-live-site) · [Save a wheel](#10-save-a-wheel-with-two-tabs-open) · [Open a shared link](#11-open-a-shared-link)
 
@@ -57,6 +57,8 @@ The keys now end in `v2`. The first start copies the old ones and a later start 
 The service worker runs only in the production build.
 
 ![Sequence 8: first visit, later visits from the cache, and background updates](diagrams/sequence-8-offline-and-updates.png)
+
+Once a new version is installed, the app now offers to reload. It reloads only on a click, and never during a spin. After **Later**, the next visit has the new version.
 
 ## 9. From pull request to live site
 

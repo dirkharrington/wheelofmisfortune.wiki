@@ -48,12 +48,13 @@ The formal shape is in [saved-wheels-v2.schema.json](https://github.com/dirkharr
 ### Settings: `wheelofmisfortune:settings:v1`
 
 ```json
-{ "theme": "system", "spinLength": "short", "sound": true, "volume": 30, "confetti": false }
+{ "theme": "system", "palette": "ocean", "spinLength": "short", "sound": true, "volume": 30, "confetti": false }
 ```
 
 | Field | Values | If missing or invalid |
 |---|---|---|
 | `theme` | `system`, `light`, `dark` | `system` |
+| `palette` | `classic`, `ocean`, `forest` | `classic` |
 | `spinLength` | `none`, `short`, `normal`, `long` | `normal` |
 | `sound` | `true` or `false` | `false` |
 | `volume` | 10 to 100 in tens; kept while sound is off | 50 |

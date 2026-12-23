@@ -1,6 +1,6 @@
 # Decisions
 
-Architecture decision records (ADRs) say what was chosen and why. All nine are accepted. The part of 0009 about app updates isn't built yet.
+Architecture decision records (ADRs) say what was chosen and why. All nine are accepted. All of them are built.
 
 | ADR | Decision | Why |
 |---|---|---|

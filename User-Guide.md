@@ -156,14 +156,24 @@ The buttons are off for the first second, so that another page can't swap the wh
 
 A few rare spellings and emoji can be saved but not shared, because they contain characters that can't be seen.
 
-## Theme
+## Theme and colours
 
-Choose **System**, **Light** or **Dark** at the top right. System follows your device and changes with it.
+![The Ocean colours in the dark theme](images/ocean-dark.png)
+
+- **Theme**, at the top right, is **System**, **Light** or **Dark**. System follows your device and changes with it.
+- **Colours**, beside it, is **Classic**, **Ocean** or **Forest**. Each works in light and dark. In Ocean and Forest, neighbouring slices are easier to tell apart if you are colour-blind.
+
+If you install the app, its icon and title bar stay red whichever colours you choose.
+
+If your device uses a high-contrast theme or asks for more contrast, each slice and its row in the list show the same number, so you can match them without relying on colour.
 
 ## Keyboard shortcuts
 
+Press <kbd>?</kbd> or click the **?** button at the top to see this list in the app. It stays closed while a shared wheel is waiting for your answer.
+
 | Key | Action |
 |---|---|
+| <kbd>?</kbd> | Show the shortcuts |
 | <kbd>/</kbd> | Go to the option bar |
 | <kbd>Enter</kbd> in the bar | Add the options |
 | <kbd>Esc</kbd> in the bar | Clear the bar |
@@ -175,6 +185,7 @@ Choose **System**, **Light** or **Dark** at the top right. System follows your d
 | <kbd>Esc</kbd> in the import preview | Cancel the import |
 | <kbd>Space</kbd> | Spin. Holding it down spins once |
 | <kbd>Esc</kbd> in the presenter view | Leave the view |
+| <kbd>Esc</kbd> in the list of shortcuts | Close it |
 
 <kbd>Space</kbd> does its normal job while a field, button or link has focus. <kbd>/</kbd> is typed as usual in a text field, does nothing in a menu or in the presenter view, and goes to the option bar from anywhere else. Click an empty part of the page first if Space doesn't spin. While a shared wheel is waiting for your answer, Space doesn't spin either, unless the **Spin** button has focus.
 
@@ -182,7 +193,14 @@ Choose **System**, **Light** or **Dark** at the top right. System follows your d
 
 After the first visit has finished loading, the app works with no connection. To install it, use your browser's own option, usually **Install app** or **Add to Home Screen**. Not every browser offers this.
 
-## After an update
+## When a new version is ready
+
+The app downloads a new version in the background, then says **A new version is ready**.
+
+- **Reload now** switches to it. A reload loses Undo, anything you are typing, and any draw or teams on screen. You can't reload while the wheel is turning.
+- **Later** hides the message until the next new version. You get this one on your next visit anyway.
+
+The app never reloads by itself. The message waits while the presenter view, the list of shortcuts or a shared wheel's question is open.
 
 Close or reload any other tab that has the app open. A tab that was open before the December 2026 update still runs the old version. Changes made there don't reach the new one, and can be deleted the next time the new version starts.
 

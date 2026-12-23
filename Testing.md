@@ -38,14 +38,16 @@ They fail when:
 - code bypasses Angular's sanitisation
 - the wheel's easing in the stylesheet differs from the one the ticks are timed with
 - the lint rule that keeps browser globals in `platform.ts` is loosened
-- a slice colour doesn't give its label enough contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
+- a colour theme, in light or dark, lacks a colour or gives text, buttons, focus outlines or slice labels too little contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
+- two neighbouring slices look too much alike, also with the common kinds of colour blindness. Classic has a looser limit, because its colours were kept as they were
+- the README's table of shortcuts differs from the list in the app
 - a file, or its name, has a hidden text-direction character that makes code read differently from what runs
 - a media file has no licence row in `ASSETS.md`
 - CI would skip one of the Playwright projects
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes and colours, forced colours, the shortcuts help, a new version being offered, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
 Tests that copy or paste use the real clipboard through the keyboard, because Firefox ignores the text in a made-up paste event. The sound tests put a meter beside the speakers and check when it moves and how far. Firefox needs a sound device to start at all, so CI gives it a silent one.
 

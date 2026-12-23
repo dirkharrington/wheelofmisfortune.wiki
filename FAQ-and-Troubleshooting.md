@@ -41,7 +41,9 @@
 | The first ticks are missing | Some browsers, Safari among them, need a moment to start their sound | Nothing: the next spin has them all |
 | There is no confetti | **Confetti** is off, or your device asks for reduced motion | Tick **Confetti**, or change the setting on your device |
 | The presenter view isn't full screen | The browser doesn't offer it, as on iPhones, or refused | The view works without it |
-| I still see the old version after an update | The new version downloads in the background | Close every tab of the app, then open it again |
+| I still see the old version after an update | The new version downloads in the background | Click **Reload now** when the app offers it, or close every tab of the app and open it again |
+| The slices have numbers | Your device uses a high-contrast theme or asks for more contrast | Nothing: each number matches a row in the list. Change the setting on your device to hide them |
+| The **?** button doesn't work | A shared wheel is waiting for your answer | Choose **Use this wheel** or **Keep mine** first |
 | It doesn't open offline | The first visit hadn't finished downloading | Open it online, wait about 30 seconds, then try again |
 | "Wheel of Misfortune needs JavaScript." | JavaScript is off | Turn it on for this site |
 
