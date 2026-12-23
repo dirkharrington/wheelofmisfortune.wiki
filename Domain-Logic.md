@@ -1,6 +1,6 @@
 # Domain logic
 
-Seven modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
+Eight modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
 
 ## Fair spins
 
@@ -16,6 +16,20 @@ Decision record: [ADR 0003](https://github.com/dirkharrington/wheelofmisfortune/
 `indexAtPointer` works out which slice is under the pointer for any rotation. A unit test uses it to check that the wheel stops on the drawn winner for every wheel size from 2 to 24, with mixed weights. Another goes through every possible draw and checks that each option wins exactly its weight.
 
 Paused options are left out before the draw. `shuffled` puts each option into a random gap among those before it, which makes every order equally likely.
+
+**Skip** runs the same ending as the timer, at once, with the winner from step 1. It cancels the timer, so a spin can't end twice.
+
+## Draws and teams
+
+- `drawMany` repeats the weighted draw on the options still left, so nothing comes out twice. Drawing all of them gives an order in which heavier options tend to come early.
+- `splitTeams` shuffles the options and deals them round the teams like cards. Sizes differ by one at most, and nobody is more likely than anyone else to land in a larger team.
+
+## Sound
+
+[sound.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/sound.ts) works out every tick before the wheel moves. For each border that will pass the pointer, it solves the wheel's easing curve for the moment that happens. A policy test fails if that curve and the one in `styles.css` differ. The browser plays the tones from synthesised oscillators, so there are no sound files.
+
+- Tones never overlap, so they can't add up and distort. A skip or a new spin cuts off what is left.
+- If the browser's sound starts late, ticks that have already gone past are left out, not played in a burst. A short sound such as the three notes is played whole, up to 2 seconds late.
 
 ## Options
 

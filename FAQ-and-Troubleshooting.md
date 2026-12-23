@@ -12,6 +12,10 @@
 
 **Can I share a wheel?** Yes. Copy a link to the wheel on screen, or export your saved wheels to a file. See [Share a wheel by link](User-Guide#share-a-wheel-by-link).
 
+**Does Skip change who wins?** No. The winner is drawn before the wheel moves. Skip only ends the animation.
+
+**Can I draw more than one winner?** Yes, or put everyone in order, or make teams. See [Draw several, or make teams](User-Guide#draw-several-or-make-teams).
+
 **Is it safe to open a shared link?** Nothing changes until you click **Use this wheel**, and you see every option and its chance first. A link can only hold a list of options.
 
 **Is it connected to a TV show?** No. The name is a parody, and the app uses no show's look, wording or marks.
@@ -32,7 +36,11 @@
 | A link or file is refused | It is damaged, or breaks a rule | See the [messages](User-Guide#share-a-wheel-by-link) |
 | A change I made is missing in the updated app | It was made in a tab still running the old version | Close or reload every other tab, then make the change again |
 | "Saved wheels can't be read" | The browser blocks storage for the site | Allow site storage, then reload |
-| The wheel doesn't animate | Your device asks for reduced motion | Change that setting on your device if you want the animation |
+| The wheel doesn't animate | **Spin length** is None, or your device asks for reduced motion | Choose another length, or change the setting on your device |
+| There is no sound | **Sound** is off, the tab or device is muted, or the browser blocks sound for the site | Tick **Sound** under the wheel and check the volume there and on your device |
+| The first ticks are missing | Some browsers, Safari among them, need a moment to start their sound | Nothing: the next spin has them all |
+| There is no confetti | **Confetti** is off, or your device asks for reduced motion | Tick **Confetti**, or change the setting on your device |
+| The presenter view isn't full screen | The browser doesn't offer it, as on iPhones, or refused | The view works without it |
 | I still see the old version after an update | The new version downloads in the background | Close every tab of the app, then open it again |
 | It doesn't open offline | The first visit hadn't finished downloading | Open it online, wait about 30 seconds, then try again |
 | "Wheel of Misfortune needs JavaScript." | JavaScript is off | Turn it on for this site |

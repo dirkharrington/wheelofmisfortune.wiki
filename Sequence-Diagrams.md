@@ -8,7 +8,7 @@ Two exceptions: diagram 9 shows an earlier CI with a separate build ([how it wor
 
 Solid arrows are calls, dashed arrows are returns. Boxes marked `alt`, `opt`, `loop` and `break` show choices, optional steps, repeats and early exits.
 
-Diagrams 1 to 9 show the app before weights, editing, pausing, reordering, undo, the settings store, sharing and the frame check were added. The notes under each heading are current.
+Diagrams 1 to 9 show the app before weights, editing, pausing, reordering, undo, the settings store, sharing, the frame check, skipping and sound were added. The notes under each heading are current.
 
 **Jump to:** [Start-up](#1-start-up) · [Add options](#2-add-options) · [Spin](#3-spin-the-wheel) · [Remove and clear](#4-remove-clear-and-misfortune-mode) · [Theme](#5-change-the-theme) · [Keyboard](#6-keyboard-shortcuts) · [Saved state](#7-read-and-write-saved-state) · [Offline](#8-offline-use-and-updates) · [Build and deploy](#9-from-pull-request-to-live-site) · [Save a wheel](#10-save-a-wheel-with-two-tabs-open) · [Open a shared link](#11-open-a-shared-link)
 
@@ -26,7 +26,7 @@ The preview while typing and the real add use the same `parseOptions` function, 
 
 ## 3. Spin the wheel
 
-The winner is known before the wheel moves. The history entry and the save happen when the timer fires.
+The winner is known before the wheel moves. The history entry and the save happen when the timer fires, or at once after a skip. With sound on, all the ticks are handed to the browser at the start.
 
 ![Sequence 3: drawing the winner, turning the wheel, then finishing the spin](diagrams/sequence-3-spin.png)
 
@@ -38,7 +38,7 @@ Changes to the options are ignored during a spin, and so is clearing the results
 
 ## 5. Change the theme
 
-`SettingsStore` now holds and saves the theme, not `WheelStore`.
+`SettingsStore` now holds and saves the theme and the other settings, not `WheelStore`.
 
 ![Sequence 5: picking a theme, or the device changing its colour scheme](diagrams/sequence-5-theme.png)
 

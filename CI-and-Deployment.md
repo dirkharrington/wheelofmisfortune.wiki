@@ -11,7 +11,7 @@ The diagram shows an earlier version with a separate build before the deploy. Th
 | [ci.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/ci.yml) | Pull requests, and called by `pages.yml` | Audits, lint, format, types, build, unit and policy tests, e2e |
 | [team-gates.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/team-gates.yml) | Pull requests, and called by `pages.yml` | zizmor, semgrep, gitleaks, osv-scanner, trivy |
 | [pages.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/pages.yml) | Push to `main`, or started by hand | Runs both of the above, then deploys the site that CI built and checked, then checks the live site |
-| [browsers.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/browsers.yml) | Every Monday, by hand, and on pull requests that change the browser setup or the production page | The e2e tests in Firefox and WebKit. Not a required check |
+| [browsers.yml](https://github.com/dirkharrington/wheelofmisfortune/blob/main/.github/workflows/browsers.yml) | Every Monday, by hand, and on pull requests that change the browser setup or the production page | The e2e tests in Firefox, with a silent sound device, and WebKit. Not a required check |
 
 A deploy runs only if every CI job and security gate passes on `main`.
 

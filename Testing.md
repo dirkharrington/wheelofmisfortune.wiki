@@ -36,6 +36,7 @@ They fail when:
 - the production page's security policy differs from [csp.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/security/csp.md)
 - the development and production pages differ in anything but that policy
 - code bypasses Angular's sanitisation
+- the wheel's easing in the stylesheet differs from the one the ticks are timed with
 - the lint rule that keeps browser globals in `platform.ts` is loosened
 - a slice colour doesn't give its label enough contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
 - a file, or its name, has a hidden text-direction character that makes code read differently from what runs
@@ -44,9 +45,11 @@ They fail when:
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), running inside a frame, themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
-Tests that copy or paste use the real clipboard through the keyboard, because Firefox ignores the text in a made-up paste event. Playwright's own Chromium also needs the `clipboard-write` permission, a name the other browsers don't know.
+Tests that copy or paste use the real clipboard through the keyboard, because Firefox ignores the text in a made-up paste event. The sound tests put a meter beside the speakers and check when it moves and how far. Firefox needs a sound device to start at all, so CI gives it a silent one.
+
+Playwright's own Chromium also needs the `clipboard-write` permission, a name the other browsers don't know.
 
 WebKit applies the policy's `upgrade-insecure-requests` rule to `http://localhost` too, so the app can't load from the test server there. The WebKit run leaves that one rule out of its test build; the live site keeps it.
 

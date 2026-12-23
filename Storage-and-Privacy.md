@@ -48,10 +48,18 @@ The formal shape is in [saved-wheels-v2.schema.json](https://github.com/dirkharr
 ### Settings: `wheelofmisfortune:settings:v1`
 
 ```json
-{ "theme": "system" }
+{ "theme": "system", "spinLength": "short", "sound": true, "volume": 30, "confetti": false }
 ```
 
-`theme` is `system`, `light` or `dark`. Settings the app doesn't know are kept, so an older version can't wipe a newer one's. The formal shape is in [settings.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/settings.schema.json).
+| Field | Values | If missing or invalid |
+|---|---|---|
+| `theme` | `system`, `light`, `dark` | `system` |
+| `spinLength` | `none`, `short`, `normal`, `long` | `normal` |
+| `sound` | `true` or `false` | `false` |
+| `volume` | 10 to 100 in tens; kept while sound is off | 50 |
+| `confetti` | `true` or `false` | `false` |
+
+A setting is stored once you change it, and each is checked separately. Draws and teams aren't stored. Settings the app doesn't know are kept, so an older version can't wipe a newer one's. The formal shape is in [settings.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/settings.schema.json).
 
 ### Data from earlier versions
 

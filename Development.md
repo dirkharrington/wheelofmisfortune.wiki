@@ -62,7 +62,7 @@ The Vitest extension isn't recommended: the unit tests run through the Angular C
 
 | Path | Contents |
 |---|---|
-| `src/app/` | The app: `board/`, `domain/`, `storage/`, `platform/`, `wheel/`, `command-bar/`, `options/`, `saved-wheels/`, `save-warning/`, `sharing/`, `settings/`, and `testing/` for test doubles |
+| `src/app/` | The app: `board/`, `confetti/`, `domain/`, `draws/`, `storage/`, `platform/`, `wheel/`, `command-bar/`, `options/`, `presenter/`, `saved-wheels/`, `save-warning/`, `sharing/`, `settings/`, and `testing/` for test doubles |
 | `src/styles.css` | Theme tokens and every style |
 | `src/index.html`, `src/index.prod.html` | Development and production pages; only production has the security policy |
 | `e2e/` | Playwright tests |

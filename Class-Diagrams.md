@@ -2,7 +2,7 @@
 
 Much of this app is functions rather than classes, so TypeScript modules appear as `«module»` boxes. The diagrams match the code at commit [`67be014`](https://github.com/dirkharrington/wheelofmisfortune/commit/67be014a3048df0d09ed2d92c1ab35bb7d44f231).
 
-They don't show what came later: saved wheels, `Board` (the main screen, split from `App`), sharing by file and link, the save warning, the `OptionList` component, `SettingsStore` and its storage, and options as objects with a weight and a pause. The theme has moved out of `WheelStore`. See [Architecture](Architecture#the-parts) for how those fit in.
+They don't show what came later: saved wheels, `Board` (the main screen, split from `App`), sharing by file and link, the save warning, `Draws`, `Confetti`, `Presenter`, the sound module, the `OptionList` component, `SettingsStore` and its storage, and options as objects with a weight and a pause. The theme has moved out of `WheelStore`. See [Architecture](Architecture#the-parts) for how those fit in.
 
 **Edit them:** download [class-diagrams.drawio](diagrams/class-diagrams.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) or in the draw.io desktop app. Each diagram is a page in the file. See [Contributing](Contributing#update-the-diagrams).
 

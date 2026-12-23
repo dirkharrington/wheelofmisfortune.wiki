@@ -1,15 +1,8 @@
 # Roadmap
 
-Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/BACKLOG.md) has the full list, with sizes, what counts as done, and the rules for building each group. The groups are listed in the planned order.
+Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/BACKLOG.md) has the full list, with sizes, what counts as done, and the rules for building each group.
 
 ## For users
-
-**Draws and show**
-
-- Skip the animation, or choose how long a spin takes
-- Draw several winners, put every option in order, or split into teams
-- A full-screen view for a room
-- Sound and confetti, off until you turn them on
 
 **Look and access**
 

@@ -39,9 +39,37 @@ End an option with `x2` to `x10` to give it that many shares of the wheel: `dish
 
 ## Spin
 
-Click **Spin** or press <kbd>Space</kbd>. You need at least two options that aren't paused. The wheel turns for about 4 seconds, then shows **Fate has chosen:** and the winner.
+Click **Spin** or press <kbd>Space</kbd>. You need at least two options that aren't paused. The wheel turns for a few seconds, then shows **Fate has chosen:** and the winner.
 
-If your device is set to reduce motion, the wheel doesn't animate and the result appears at once.
+- **Spin length**, under the wheel, sets how long it turns: None, Short (2 seconds), Normal (about 4) or Long (8). A change during a spin counts from the next one.
+- **Skip** appears while the wheel turns. It ends the spin at once on the winner that was already drawn, so it can't change the result.
+
+If your device is set to reduce motion, the wheel doesn't animate and the result appears at once, whatever length you chose.
+
+### Sound and confetti
+
+Both are off until you tick them under the wheel, and the app remembers your choice.
+
+- **Sound** ticks as the slices pass the pointer and plays three notes for the winner. **Volume** goes from 10% to 100%.
+- **Confetti** falls once for each winner. It is never shown if your device is set to reduce motion.
+
+### Presenter view
+
+![The presenter view: a large wheel on the left, and Spin, the winner and the settings on the right](images/presenter-view.png)
+
+Click **Presenter view** to show only the wheel and its controls, large enough to read across a room. It goes full screen where the browser allows it. iPhones don't, but the view works there too. Press <kbd>Esc</kbd> or click **Leave presenter view** to go back. Anything you were typing is still there.
+
+If you open a shared link in this view, it is shown above the wheel and waits for your answer.
+
+## Draw several, or make teams
+
+Use the **Draws and teams** panel. Paused options are left out. Nothing is removed from the wheel, added to **Recent results** or saved.
+
+- **Draw several:** choose how many and click **Draw**. No option comes out twice. **All, in order** puts everything in a random order. Weights count, so a heavier option is more likely to come out early.
+- **Make teams:** choose how many teams. Their sizes differ by one at most. Weights are ignored.
+- **Copy result** copies a numbered list, or one team per line.
+
+If you change the options afterwards, the result stays and says that it is out of date. It goes away when you reload the page.
 
 ## Misfortune mode
 
@@ -145,9 +173,10 @@ Choose **System**, **Light** or **Dark** at the top right. System follows your d
 | <kbd>Esc</kbd> in the name field | Clear the name |
 | <kbd>Enter</kbd> or <kbd>Esc</kbd> while renaming a saved wheel | Save or cancel |
 | <kbd>Esc</kbd> in the import preview | Cancel the import |
-| <kbd>Space</kbd> | Spin |
+| <kbd>Space</kbd> | Spin. Holding it down spins once |
+| <kbd>Esc</kbd> in the presenter view | Leave the view |
 
-<kbd>Space</kbd> and <kbd>/</kbd> do their normal job while a field, button or link has focus. Click an empty part of the page first if Space doesn't spin. While a shared wheel is waiting for your answer, Space doesn't spin either, unless the **Spin** button has focus.
+<kbd>Space</kbd> does its normal job while a field, button or link has focus. <kbd>/</kbd> is typed as usual in a text field, does nothing in a menu or in the presenter view, and goes to the option bar from anywhere else. Click an empty part of the page first if Space doesn't spin. While a shared wheel is waiting for your answer, Space doesn't spin either, unless the **Spin** button has focus.
 
 ## Use it offline or install it
 
@@ -159,4 +188,4 @@ Close or reload any other tab that has the app open. A tab that was open before 
 
 ## Your data
 
-Options, saved wheels, results, misfortune mode and theme are saved in this browser on this device. They leave it only when you export a file or copy a link, so they don't appear on your other devices by themselves. See [Storage and privacy](Storage-and-Privacy).
+Options, saved wheels, results, misfortune mode and settings are saved in this browser on this device. They leave it only when you export a file or copy a link, so they don't appear on your other devices by themselves. See [Storage and privacy](Storage-and-Privacy).
