@@ -4,7 +4,7 @@ Ideas, not promises. [BACKLOG.md](https://github.com/dirkharrington/wheelofmisfo
 
 ## For users
 
-Translations, a QR code for a shared link, a longer history with counts, and saving misfortune mode with a wheel.
+Translations.
 
 **Not planned:** accounts, cloud sync and live shared wheels. The app has no backend by design.
 

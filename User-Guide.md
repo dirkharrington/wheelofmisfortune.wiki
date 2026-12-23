@@ -75,6 +75,18 @@ If you change the options afterwards, the result stays and says that it is out o
 
 Tick **Misfortune mode** to remove each winner from the wheel after its spin. Use it to share out a list of chores, or to pick an order. When one option is left, add more to spin again.
 
+A [saved wheel](#save-wheels-for-later) remembers whether this was on.
+
+## Recent results
+
+The **Recent results** panel keeps your last 100 spins.
+
+- **How often** counts how many times each option won, most first. Capitals don't count, and a renamed option keeps its earlier wins under its old name.
+- **Newest first** lists the winners with the time, and the date for spins before today.
+- Each list shows 10 at first. **Show all results** opens both in full.
+
+All your wheels count together. Draws and teams aren't included. **Clear history** empties the panel.
+
 ## Change an option
 
 Click **Edit** beside an option. You can then:
@@ -93,7 +105,7 @@ Pausing and moving take effect at once; you don't need to save. If a spin or a l
 
 - **×** beside an option removes it.
 - **Clear all** empties the wheel.
-- **Clear history** empties **Recent results**, which lists the last 10 winners, newest first.
+- **Clear history** empties [Recent results](#recent-results), counts included.
 
 Each of these can be undone, and so can sorting and shuffling. **Undo** appears above the list. It takes back only the last of these actions, and it goes away when you next change the options or reload the page. For recent results, it goes away after the next spin.
 
@@ -103,12 +115,12 @@ A double-click on these buttons, on **Spin** or on the **Misfortune mode** box c
 
 Use the **Saved wheels** panel to keep up to 10 wheels and switch between them.
 
-- **Save:** type a name under **Save this wheel as** and press <kbd>Enter</kbd>. This keeps the current options with their weights, order and pauses, but not misfortune mode or the results.
+- **Save:** type a name under **Save this wheel as** and press <kbd>Enter</kbd>. This keeps the current options with their weights, order and pauses, and whether misfortune mode is on. The results stay out.
 - **Replace:** type a name that is already saved. The button changes to **Replace**, so you know before you press it. Capitals don't count: "Dinner" and "dinner" are the same name.
-- **Load:** click **Load** beside a wheel. Its options replace the ones on the wheel. The **Spin** button is selected next, so <kbd>Space</kbd> spins it straight away.
+- **Load:** click **Load** beside a wheel. Its options replace the ones on the wheel, and misfortune mode goes to what was saved. The message says so if that changes it, and a wheel saved with it on is marked **Misfortune mode on**. A wheel saved before the app remembered this leaves the mode alone. The **Spin** button is selected next, so <kbd>Space</kbd> spins it straight away.
 - **Rename or move:** click **Edit** beside a wheel. Type a new name and press <kbd>Enter</kbd>, or use **Move up** and **Move down**.
 - **Delete:** click **×** beside a wheel.
-- **Undo:** takes back the last load, replace, delete or import. It lasts until your next change to the saved wheels, or until you reload the page. Undoing a load also ends when you change the options.
+- **Undo:** takes back the last load, replace, delete or import. It lasts until your next change to the saved wheels, or until you reload the page. Undoing a load also ends when you change the options. It puts misfortune mode back too, unless you have changed it since.
 
 A saved wheel doesn't change when you edit the options or misfortune mode removes a winner. Load it again to get the full list back.
 
@@ -126,16 +138,18 @@ A saved wheel doesn't change when you edit the options or misfortune mode remove
 
 Use **Wheel files** in the **Saved wheels** panel.
 
-1. Click **Export wheels**. Your browser saves every saved wheel to `wheels.json`, with weights, pauses and order.
+1. Click **Export wheels**. Your browser saves every saved wheel to `wheels.json`, with weights, pauses and order. Misfortune mode isn't part of the file.
 2. Take the file to the other browser or device, and click **Import from a file** there.
 3. Check the preview. It lists each wheel to add or replace, with its options. Nothing has changed yet.
 4. Click **Import**. **Undo** takes the whole import back.
 
-A wheel with a new name is added at the end. One with the same name as a saved wheel replaces it. If anything in the file breaks a rule, the whole file is refused. Anyone who has the file can read it.
+A wheel with a new name is added at the end. One with the same name as a saved wheel replaces its options and keeps its misfortune mode. If anything in the file breaks a rule, the whole file is refused. Anyone who has the file can read it.
 
 ## Share a wheel by link
 
-Click **Copy link to this wheel** and send the link. It holds the options on the wheel with their weights. Paused options and the wheel's name are left out. **Anyone with the link can read the options.**
+Click **Copy link to this wheel** and send the link. It holds the options on the wheel with their weights. Paused options, misfortune mode and the wheel's name are left out. **Anyone with the link or the code can read the options.**
+
+To pass it to someone beside you, click **Show QR code** and let them scan the screen with their phone's camera. It opens the same link. The code goes away when you change the options, so it is never out of date. A big wheel doesn't fit: about 24 options of 22 plain letters is the most.
 
 When you open a link like this, the app shows **Someone shared a wheel with you** and lists every option with its weight and chance. Your own wheel stays until you choose:
 
@@ -146,6 +160,7 @@ The buttons are off for the first second, so that another page can't swap the wh
 
 | Message | What it means |
 |---|---|
+| This wheel is too big for a QR code. Copy the link instead. | Use **Copy link to this wheel**, or shorten some options. |
 | Damaged or cut short, so it can't be read. | Part of the link or file is missing. Ask for it again. |
 | This isn't a Wheel of Misfortune wheel. | The file or link comes from something else. |
 | Made by a newer version of the app. | Reload the page, then try again. |

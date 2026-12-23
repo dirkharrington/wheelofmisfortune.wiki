@@ -1,6 +1,6 @@
 # Decisions
 
-Architecture decision records (ADRs) say what was chosen and why. All nine are accepted. All of them are built.
+Architecture decision records (ADRs) say what was chosen and why. All ten are accepted and built.
 
 | ADR | Decision | Why |
 |---|---|---|
@@ -13,5 +13,6 @@ Architecture decision records (ADRs) say what was chosen and why. All nine are a
 | [0007: Sharing by file and link](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0007-sharing-by-file-and-link.md) | One format for files and links, treated as untrusted | A shared wheel can't harm the person who opens it |
 | [0008: Framing](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0008-framing.md) | The app refuses to run inside another page | GitHub Pages can't send the header that would prevent it |
 | [0009: Browser features](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0009-browser-features.md) | How sound, full screen, the clipboard and updates reach the app | They stay behind `Platform`, and off where a browser lacks them |
+| [0010: Results, saved mode and QR code](https://github.com/dirkharrington/wheelofmisfortune/blob/main/docs/adr/0010-results-saved-mode-and-qr-code.md) | 100 results under their own key, misfortune mode saved with a wheel, and our own QR encoder | An older version still open in a tab would drop a longer list from the old key; the security policy rules out loading the encoder on demand |
 
 **Write a new ADR** when a change affects the stack, the saved data, the security policy or a rule in `CLAUDE.md`. Copy the shape of an existing one: status, context, decision, consequences. A breaking change to the saved data also needs a new storage key and a migration.

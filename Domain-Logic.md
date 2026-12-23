@@ -81,6 +81,16 @@ Readers check in a fixed order: size, decoding, `JSON.parse`, the format and ver
 
 `planImport` works out which wheels an import adds, replaces or leaves as they are. The preview shows that plan. The store then plans again on what is stored at that moment, and refuses if a wheel would be replaced that the preview didn't show.
 
+## QR codes
+
+[qr.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/qr.ts) turns the address into a QR code, with no library. It uses UTF-8 bytes, the lowest error correction level (L) and the smallest version that fits, up to version 25. That gives a limit of 1,273 bytes; `encodeQr` returns `null` above it. Larger versions would make the squares too small to scan on a phone screen.
+
+The code is black on white in every theme, because many scanners can't read light on dark. Each square is a whole number of pixels, at least 2. The encoder is in the main bundle: loading it on demand would need an inline script, which the [security policy](Security#content-security-policy) blocks.
+
+## Counting results
+
+`countResults` in [results.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/results.ts) matches names as options are matched, ignoring case, and shows each as last spelled. The highest count comes first, and equal counts go by the newest win.
+
 ## Wheel geometry
 
 - Angles are in degrees, clockwise from 12 o'clock. The SVG drawing area runs from -100 to 100 and the wheel's radius is 96.

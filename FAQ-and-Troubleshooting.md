@@ -10,7 +10,9 @@
 
 **Can I save several wheels?** Yes, up to 10. See [Save wheels for later](User-Guide#save-wheels-for-later).
 
-**Can I share a wheel?** Yes. Copy a link to the wheel on screen, or export your saved wheels to a file. See [Share a wheel by link](User-Guide#share-a-wheel-by-link).
+**Can I share a wheel?** Yes. Copy a link to the wheel on screen, show it as a QR code to scan, or export your saved wheels to a file. See [Share a wheel by link](User-Guide#share-a-wheel-by-link).
+
+**Can I see who wins most often?** Yes. **Recent results** counts the last 100 spins. See [Recent results](User-Guide#recent-results).
 
 **Does Skip change who wins?** No. The winner is drawn before the wheel moves. Skip only ends the animation.
 
@@ -33,6 +35,8 @@
 | "Your saved options can't be read, so changes here aren't kept." | The browser couldn't read its storage when the app started | Reload the page. Your list is still there: the app doesn't write over it until then |
 | "Changes can't be saved: this browser's storage is blocked or full." | A private window, blocked storage or no space left | Allow site storage or free some space |
 | "The wheel is switched off inside another site's frame." | Another site shows the app inside its own page | Click the link to open the app in its own tab |
+| Misfortune mode changed when I loaded a wheel | The wheel was saved with the other setting | Click **Undo**, or change the mode and save the wheel again |
+| A phone won't scan the QR code | The page is zoomed out, or the screen is dim | Set the zoom to 100% and turn up the brightness, or copy the link |
 | A link or file is refused | It is damaged, or breaks a rule | See the [messages](User-Guide#share-a-wheel-by-link) |
 | A change I made is missing in the updated app | It was made in a tab still running the old version | Close or reload every other tab, then make the change again |
 | "Saved wheels can't be read" | The browser blocks storage for the site | Allow site storage, then reload |

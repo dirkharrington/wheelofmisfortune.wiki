@@ -43,13 +43,16 @@ They fail when:
 - the README's table of shortcuts differs from the list in the app
 - a file, or its name, has a hidden text-direction character that makes code read differently from what runs
 - a media file has no licence row in `ASSETS.md`
+- the `qr` test package is imported by the app itself
 - CI would skip one of the Playwright projects
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes and colours, forced colours, the shortcuts help, a new version being offered, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), QR codes, results and their counts, running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes and colours, forced colours, the shortcuts help, a new version being offered, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
 
 Tests that copy or paste use the real clipboard through the keyboard, because Firefox ignores the text in a made-up paste event. The sound tests put a meter beside the speakers and check when it moves and how far. Firefox needs a sound device to start at all, so CI gives it a silent one.
+
+The QR code is checked by someone else's code, the dev-only [`qr`](https://github.com/paulmillr/qr) package. Unit tests compare our encoder with its encoder, and the e2e tests read the code back from a screenshot. Before release, the largest code was also scanned from a computer screen and a phone screen.
 
 Playwright's own Chromium also needs the `clipboard-write` permission, a name the other browsers don't know.
 
