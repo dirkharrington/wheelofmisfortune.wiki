@@ -19,6 +19,7 @@
 | Problem | Cause | Fix |
 |---|---|---|
 | **Spin** is greyed out | Fewer than two options, or the wheel is spinning | Add options, or wait |
+| I clicked × quickly and only one option went | Fast clicks in one spot count as one | Pause briefly between clicks |
 | Space doesn't spin | A field, button or link has focus | Click an empty part of the page, then press Space |
 | My options are gone after closing the browser | Private window, cleared site data, or storage blocked for the site | Use a normal window and allow site storage |
 | My options are different on another device | Each browser keeps its own copy | Add them there too |

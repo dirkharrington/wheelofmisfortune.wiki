@@ -38,6 +38,8 @@ Tick **Misfortune mode** to remove each winner from the wheel after its spin. Us
 - **Clear all** empties the wheel. There is no undo.
 - **Clear history** empties **Recent results**, which lists the last 10 winners, newest first.
 
+A double-click on these buttons counts as one click, so a slip can't remove two options. To remove several, pause briefly between clicks.
+
 ## Save wheels for later
 
 Use the **Saved wheels** panel to keep up to 10 wheels and switch between them.
