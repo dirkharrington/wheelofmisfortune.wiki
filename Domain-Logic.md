@@ -1,6 +1,6 @@
 # Domain logic
 
-Eight modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain).
+The modules of pure functions in [src/app/domain/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/src/app/domain). They return error codes, never sentences: the words come from the [text catalogue](Architecture#the-parts).
 
 ## Fair spins
 
@@ -90,6 +90,12 @@ The code is black on white in every theme, because many scanners can't read ligh
 ## Counting results
 
 `countResults` in [results.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/results.ts) matches names as options are matched, ignoring case, and shows each as last spelled. The highest count comes first, and equal counts go by the newest win.
+
+## Choosing the language
+
+`chooseLanguage` in [language.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/language.ts) goes by the setting. On `system` it takes the first of the browser's languages that the app has, by its main part, so `es-MX` would match `es`. If none matches, it is English.
+
+English is the only language in the app today, so the answer is always English, and there is no menu for it yet.
 
 ## Wheel geometry
 

@@ -62,11 +62,11 @@ The Vitest extension isn't recommended: the unit tests run through the Angular C
 
 | Path | Contents |
 |---|---|
-| `src/app/` | The app: `board/`, `confetti/`, `domain/`, `draws/`, `help/`, `storage/`, `platform/`, `wheel/`, `command-bar/`, `options/`, `presenter/`, `update-prompt/`, `saved-wheels/`, `save-warning/`, `sharing/`, `settings/`, and `testing/` for test doubles |
+| `src/app/` | The app: `board/`, `confetti/`, `domain/`, `draws/`, `help/`, `i18n/` (every text), `storage/`, `platform/`, `wheel/`, `command-bar/`, `options/`, `presenter/`, `update-prompt/`, `saved-wheels/`, `save-warning/`, `sharing/`, `settings/`, and `testing/` for test doubles |
 | `src/styles.css` | Theme tokens and every style |
 | `src/index.html`, `src/index.prod.html` | Development and production pages; only production has the security policy |
 | `e2e/` | Playwright tests |
-| `tests/` | Policy tests for assets, styles and build output |
+| `tests/` | Policy tests for assets, styles, texts and build output |
 | `scripts/` | Build check, local server, version pinning |
 | `contracts/` | Module and storage contracts |
 | `.vscode/` | Shared editor settings, tasks and debugger setup |
@@ -78,6 +78,7 @@ The Vitest extension isn't recommended: the unit tests run through the Angular C
 - Components have no `styles` or `styleUrl`. All CSS goes in `src/styles.css`.
 - Colours exist only as theme tokens in `src/styles.css`.
 - Browser APIs are reached only through `PLATFORM`. ESLint refuses names such as `window` outside `platform.ts`.
+- Every text a person sees or hears is in `src/app/i18n/`.
 - Expected problems return a result; they don't throw.
 - Every feature works by keyboard and at 360 px wide, with 44 px touch targets.
 - Images, sounds and fonts must be CC0 or public domain, with a row in [ASSETS.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/ASSETS.md).

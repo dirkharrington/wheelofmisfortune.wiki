@@ -3,7 +3,7 @@
 | Layer | Tool | Where | What it proves |
 |---|---|---|---|
 | Unit | Vitest through the Angular CLI, in jsdom | `src/app/**/*.spec.ts` | Logic and components, at 100% coverage |
-| Policy | `node --test` | `tests/` | Project rules: styles, colours, assets, security policy, contrast |
+| Policy | `node --test` | `tests/` | Project rules: styles, colours, texts, assets, security policy, contrast |
 | End to end | Playwright with Chromium | `e2e/` | Real behaviour at 1280×800 and at 360×780 with touch |
 | Other browsers | Playwright with Firefox and WebKit, weekly in CI | [playwright.browsers.config.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/playwright.browsers.config.ts) | The same e2e tests pass in Firefox, and in WebKit (Safari's engine) at desktop and phone size |
 | Accessibility | axe, inside the e2e tests | `e2e/a11y.spec.ts` | No axe violations in the tested states |
@@ -24,7 +24,7 @@ platform.flushTimers();             // finish the 4.2-second spin at once
 expect(store.result()).toBe(store.options()[2].label);
 ```
 
-Set `platform.storage = null`, or `failReads` and `failWrites` on `MemoryStorage`, to test blocked or full storage.
+Set `platform.storage = null`, or `failReads` and `failWrites` on `MemoryStorage`, to test blocked or full storage. `platform.preferredLanguages` sets the browser's languages.
 
 Statements, branches, functions and lines must all be 100% for `src/app/`. Only spec files and `testing/` are left out.
 
@@ -41,6 +41,7 @@ They fail when:
 - a colour theme, in light or dark, lacks a colour or gives text, buttons, focus outlines or slice labels too little contrast (WCAG AA). axe can't check text on SVG shapes, so this test does it
 - two neighbouring slices look too much alike, also with the common kinds of colour blindness. Classic has a looser limit, because its colours were kept as they were
 - the README's table of shortcuts differs from the list in the app
+- a text is written outside the [catalogue](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/i18n/en.ts), in a template or in code
 - a file, or its name, has a hidden text-direction character that makes code read differently from what runs
 - a media file has no licence row in `ASSETS.md`
 - the `qr` test package is imported by the app itself

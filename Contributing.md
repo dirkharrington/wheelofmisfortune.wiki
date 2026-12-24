@@ -18,6 +18,8 @@
 | Change | Also do |
 |---|---|
 | A signature in [contracts/modules.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/modules.md) | Update the contract and its version, and say so in the pull request |
+| A text in the app | Change it in [src/app/i18n/en.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/i18n/en.ts). A test fails on a text written anywhere else |
+| The sample options | Add the new ones to `old-keys.ts` in a release before the one that shows them, and never remove an old one ([why](Storage-and-Privacy#data-from-earlier-versions)) |
 | Saved data | Update the schema in [contracts/](https://github.com/dirkharrington/wheelofmisfortune/tree/main/contracts) (`storage-v2`, `saved-wheels-v2`, `settings` or `option`) and write an [ADR](Decisions) |
 | The security policy | Change `docs/security/csp.md` and `src/index.prod.html` together |
 | A new image, sound or font | Add a row to [ASSETS.md](https://github.com/dirkharrington/wheelofmisfortune/blob/main/ASSETS.md); CC0 or public domain only |
