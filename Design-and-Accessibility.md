@@ -2,7 +2,7 @@
 
 ## Layout
 
-Desktop (1024 px and wider) is the main layout, with the wheel beside the panels. On a short window the wheel shrinks, so that the result stays in sight. On phones the wheel sits above them. The presenter view hides the panels and shows the wheel and result large. It works down to 360 px without sideways scrolling, and every control is at least 44 px.
+Desktop (1024 px and wider) is the main layout, with the wheel beside the panels. On a short window the wheel shrinks, so that the result stays in sight. On phones the wheel sits above them, and the menus at the top take two rows. The presenter view hides the panels and shows the wheel and result large. It works down to 360 px without sideways scrolling, and every control is at least 44 px.
 
 ## Theme tokens
 
@@ -23,6 +23,7 @@ The eight slice colours, `--wom-slice-0` to `--wom-slice-7`, are the same in lig
 
 - **Keyboard:** every action works without a mouse. See [shortcuts](User-Guide#keyboard-shortcuts).
 - **Screen readers:** the wheel is announced as an image that lists its options and their weights. Results and option-bar messages are read out when they change.
+- **Language:** the page says which language it is in, so a screen reader can pick the right voice. After a switch, a message on the screen may be read again in the new language.
 - **Motion:** with reduced motion set, the wheel doesn't animate and there is no confetti.
 - **Sound:** off until turned on. It never says anything that isn't also on the screen.
 - **Colour:** slice labels meet WCAG AA contrast in every theme, and every option is also listed as text.

@@ -77,7 +77,7 @@ The formal shape is in [saved-wheels-v2.schema.json](https://github.com/dirkharr
 | `sound` | `true` or `false` | `false` |
 | `volume` | 10 to 100 in tens; kept while sound is off | 50 |
 | `confetti` | `true` or `false` | `false` |
-| `language` | `system`, `en`; nothing in the app sets it yet | `system` |
+| `language` | `system`, `en`, `es` | `system` |
 
 A setting is stored once you change it, and each is checked separately. Draws and teams aren't stored. Settings the app doesn't know are kept, and so is a language it doesn't have, so an older version can't wipe a newer one's. The formal shape is in [settings.schema.json](https://github.com/dirkharrington/wheelofmisfortune/blob/main/contracts/settings.schema.json).
 
@@ -88,7 +88,7 @@ Before the December 2026 update the entries were `wheelofmisfortune:v1` (which h
 - The first start of the current version copies them to the new entries. A later start removes them, once it finds every new entry stored and usable.
 - If a read or write fails, or a new entry is damaged, the old copy stays.
 - It also stays while the current list may be the sample chores stored over your own. That is when the list holds a sample that wasn't in the old list, or when it has a sample and lacks something the old list had.
-- For this the app knows every sample ever released, listed in [old-keys.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/storage/old-keys.ts). New samples go there one release before they are first shown, so going back a version can't delete a list. The Spanish ones are there already.
+- For this the app knows every sample ever released, listed in [old-keys.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/storage/old-keys.ts). New samples go there one release before they are first shown, so going back a version can't delete a list. That is why the Spanish ones went live a release before the Spanish.
 - Clearing the site's data removes everything.
 - In rare cases something goes with the old copy that the new one lacks, such as old results after a failed read. ADR 0006, point 17, lists them all.
 - An old option called "dishes x2" keeps that name. It doesn't become a weight.

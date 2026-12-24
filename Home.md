@@ -1,6 +1,6 @@
 # Wheel of Misfortune
 
-A decision wheel for the desktop that also works on phones. Type the options, press Space, and let fate decide who takes out the trash. Draw several, make teams, show it full screen, pick its colours, share a list by link or QR code, see who wins most, and use it offline. It remembers your wheel and needs no account.
+A decision wheel for the desktop that also works on phones. Type the options, press Space, and let fate decide who takes out the trash. Draw several, make teams, show it full screen, pick its colours, share a list by link or QR code, see who wins most, and use it offline, in English or Spanish. It remembers your wheel and needs no account.
 
 **[Open the app](https://dirkharrington.github.io/wheelofmisfortune/)** · [Source code](https://github.com/dirkharrington/wheelofmisfortune)
 

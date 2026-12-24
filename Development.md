@@ -67,7 +67,7 @@ The Vitest extension isn't recommended: the unit tests run through the Angular C
 | `src/index.html`, `src/index.prod.html` | Development and production pages; only production has the security policy |
 | `e2e/` | Playwright tests |
 | `tests/` | Policy tests for assets, styles, texts and build output |
-| `scripts/` | Build check, local server, version pinning |
+| `scripts/` | Build check, local server, version pinning, the table of texts for a Spanish reader |
 | `contracts/` | Module and storage contracts |
 | `.vscode/` | Shared editor settings, tasks and debugger setup |
 | `docs/` | Decision records and security notes |

@@ -182,6 +182,16 @@ If you install the app, its icon and title bar stay red whichever colours you ch
 
 If your device uses a high-contrast theme or asks for more contrast, each slice and its row in the list show the same number, so you can match them without relying on colour.
 
+## Language
+
+**Language**, at the top, is **System**, **English** or **Español**. System follows your browser: if it prefers Spanish to English, the app is in Spanish. If it asks for neither, the app is in English.
+
+- A switch is instant and keeps your options, results, saved wheels and Undo. Nothing you typed is translated, and neither are the sample chores once they are on the wheel.
+- Dates follow the language you see. **Sort A to Z** follows a language you choose, or your browser on System.
+- Links and files work in either language.
+
+No fluent speaker has checked the Spanish yet. If something reads wrong, please [tell us](https://github.com/dirkharrington/wheelofmisfortune/issues). This guide is in English only and quotes the English texts.
+
 ## Keyboard shortcuts
 
 Press <kbd>?</kbd> or click the **?** button at the top to see this list in the app. It stays closed while a shared wheel is waiting for your answer.

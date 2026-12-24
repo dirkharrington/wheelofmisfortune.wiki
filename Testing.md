@@ -42,6 +42,7 @@ They fail when:
 - two neighbouring slices look too much alike, also with the common kinds of colour blindness. Classic has a looser limit, because its colours were kept as they were
 - the README's table of shortcuts differs from the list in the app
 - a text is written outside the [catalogue](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/i18n/en.ts), in a template or in code
+- a text leaves out a value it is given, a limit differs between the languages, or a Spanish text is the same as the English without being on a short list
 - a file, or its name, has a hidden text-direction character that makes code read differently from what runs
 - a media file has no licence row in `ASSETS.md`
 - the `qr` test package is imported by the app itself
@@ -49,7 +50,9 @@ They fail when:
 
 ## End-to-end tests
 
-They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), QR codes, results and their counts, running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes and colours, forced colours, the shortcuts help, a new version being offered, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+They cover adding, refusing, spinning, weights, misfortune mode, editing, pausing, reordering, removing, undo, saving, upgrading from older data beside an old tab, pasting, starter wheels, saved wheels (two tabs included), wheel files, shared links (hostile ones included), QR codes, results and their counts, running inside a frame, skipping, draws and teams, the presenter view, sound (measured at the output), confetti, themes and colours, forced colours, the shortcuts help, a new version being offered, the whole app in Spanish, keyboard, layout, label fit, touch targets and offline use. A security policy violation in the browser console also fails the run.
+
+The Spanish tests open the same page states as the accessibility tests and look for leftover English. No test can judge the wording: that takes a fluent reader, and nobody has done it yet.
 
 Tests that copy or paste use the real clipboard through the keyboard, because Firefox ignores the text in a made-up paste event. The sound tests put a meter beside the speakers and check when it moves and how far. Firefox needs a sound device to start at all, so CI gives it a silent one.
 

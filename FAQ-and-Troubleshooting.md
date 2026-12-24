@@ -20,6 +20,8 @@
 
 **Is it safe to open a shared link?** Nothing changes until you click **Use this wheel**, and you see every option and its chance first. A link can only hold a list of options.
 
+**Can I use it in Spanish?** Yes. It follows your browser, or your choice in the **Language** menu at the top. See [Language](User-Guide#language).
+
 **Is it connected to a TV show?** No. The name is a parody, and the app uses no show's look, wording or marks.
 
 ## Problems
@@ -45,6 +47,7 @@
 | The first ticks are missing | Some browsers, Safari among them, need a moment to start their sound | Nothing: the next spin has them all |
 | There is no confetti | **Confetti** is off, or your device asks for reduced motion | Tick **Confetti**, or change the setting on your device |
 | The presenter view isn't full screen | The browser doesn't offer it, as on iPhones, or refused | The view works without it |
+| The app is in the wrong language | On **System** it follows your browser's language list | Choose English or Español in the **Language** (or **Idioma**) menu at the top |
 | I still see the old version after an update | The new version downloads in the background | Click **Reload now** when the app offers it, or close every tab of the app and open it again |
 | The slices have numbers | Your device uses a high-contrast theme or asks for more contrast | Nothing: each number matches a row in the list. Change the setting on your device to hide them |
 | The **?** button doesn't work | A shared wheel is waiting for your answer | Choose **Use this wheel** or **Keep mine** first |

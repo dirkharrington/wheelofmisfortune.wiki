@@ -93,9 +93,13 @@ The code is black on white in every theme, because many scanners can't read ligh
 
 ## Choosing the language
 
-`chooseLanguage` in [language.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/language.ts) goes by the setting. On `system` it takes the first of the browser's languages that the app has, by its main part, so `es-MX` would match `es`. If none matches, it is English.
+`chooseLanguage` in [language.ts](https://github.com/dirkharrington/wheelofmisfortune/blob/main/src/app/domain/language.ts) goes by the setting. On `system` it takes the first of the browser's languages that the app has, by its main part, so `es-MX` matches `es`. If none matches, it is English.
 
-English is the only language in the app today, so the answer is always English, and there is no menu for it yet.
+| What | Goes by |
+|---|---|
+| Dates (`dateLocale`) | The browser's own form of the language shown, such as `es-MX` or `en-GB`, or else plain `es` or `en` |
+| Sort A to Z (`sortLocale`) | The same with a language chosen; the browser's default on `system` |
+| Whether two names match, and `x2` | Neither: the same in every language |
 
 ## Wheel geometry
 
